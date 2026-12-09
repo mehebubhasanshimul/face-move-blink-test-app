@@ -269,8 +269,8 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v13 • সেটিংস + ডেভলপার</span></h2>
-        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড স্থির থাকবে। <b>v12-তে আসল সমস্যাটা ধরে ঠিক করা হয়েছে:</b> আগে মুখের কিনারার পয়েন্টগুলো পুরো জোরে নড়ত আর ঠিক বাইরের রিং একদম আটকানো ছিল, তাই চোয়াল-গলার কাছে এক সারি ট্রায়াঙ্গলে সব টান জমে কালো ছেঁড়া দাগ পড়ত। এখন <b>বাইরের রিংও ধাপে ধাপে আংশিক নড়ে</b> (৩০% → ১০% → ০), আর পুরো মুভমেন্ট-ফিল্ডটা <b>প্রতিবেশী পয়েন্টগুলোর সঙ্গে মিলিয়ে স্মুথ</b> করা হয় — কোনো একটা জায়গা একা টান খেয়ে ছিঁড়তে পারে না। ৩০°-এর বেশি কোণে গতিও নিজে নিজে নরম হয়ে আসে, যাতে ফেসের আকৃতি ভেঙে না যায়।</p>
+        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v14 • ছেঁড়াহীন গ্রিড ওয়ার্প</span></h2>
+        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড স্থির থাকবে। <b>v14-এ ওয়ার্পের পদ্ধতিটাই বদলে দেওয়া হয়েছে:</b> আগে প্রতিটি ট্রায়াঙ্গল আলাদা আলাদা করে আঁকা হতো — পাশাপাশি দুটি ট্রায়াঙ্গলের হিসাব একটু এদিক-ওদিক হলেই মাঝখানে ফাঁক খুলে যেত, আর মুখের কিনারার বড় ট্রায়াঙ্গলগুলো কালো চুল/দাড়ির পিক্সেল টেনে চোয়াল, কান আর গলার ওপর ছড়িয়ে দিত — ওই কালো ছেঁড়া দাগগুলোই দেখা যেত। এখন পুরো মুখের ওপর <b>একটানা স্মুথ-ফিল্ড গ্রিড</b> বসে: প্রতিটি ঘর তার পাশের ঘরের সঙ্গে কোণার পয়েন্ট হুবহু ভাগ করে নেয়, তাই মাঝখানে ফাঁক তৈরি হওয়ার সুযোগই নেই। আর কিনারার টান এখন <b>সীমাবদ্ধ গণিতে</b> হিসাব হয় — বড় কোণেও কোনো জায়গা অসীম টান খায় না, ফেসের আকৃতি অক্ষত থাকে।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
@@ -389,7 +389,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="dlSourceBtn" type="button">HTML সোর্স ডাউনলোড (GitHub-এর জন্য)</button></div>
         <p class="msg" id="expMsg" role="status"></p>
         <h2 style="margin-top:18px;">অ্যাপ আপডেট — ইনস্টল করা অ্যাপ থেকেই</h2>
-        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v13.0.0</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
+        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v14.0.0</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="updCheckBtn" type="button">আপডেট চেক করুন</button>
           <a class="btn grow" id="updDlBtn" href="#">সর্বশেষ APK ডাউনলোড</a>
@@ -403,7 +403,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
             <h3>FaceMove Pro — আপডেট সেন্টার</h3>
             <p>নতুন সংস্করণ এলে অ্যাপ নিজে জানিয়ে দেবে। এখান থেকেও যেকোনো সময় চেক করে সর্বশেষ APK ডাউনলোড করা যাবে — ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে।</p>
           </div>
-          <div class="ver-badge"><small>বর্তমান সংস্করণ</small><span id="setVer">v13.0.0</span></div>
+          <div class="ver-badge"><small>বর্তমান সংস্করণ</small><span id="setVer">v14.0.0</span></div>
         </div>
         <div class="btnrow">
           <button class="btn primary grow" id="setUpdCheckBtn" type="button" style="min-height:52px;">আপডেট চেক করুন</button>
@@ -462,7 +462,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
           <div class="slider-row"><label for="warpStrength">ওয়ার্প স্ট্রেংথ (মুভমেন্টের জোর) <output id="warpStrengthOut">100%</output></label><input type="range" id="warpStrength" min="40" max="130" step="5" value="100" /></div>
           <div class="slider-row"><label for="smoothPass">মেশ স্মুথিং পাস (ছেঁড়া-রোধ) <output id="smoothPassOut">2</output></label><input type="range" id="smoothPass" min="0" max="4" step="1" value="2" /></div>
           <div class="stat-grid">
-            <div class="stat-box"><span>অ্যাপ সংস্করণ</span><b id="stVer">v13.0.0</b></div>
+            <div class="stat-box"><span>অ্যাপ সংস্করণ</span><b id="stVer">v14.0.0</b></div>
             <div class="stat-box"><span>মেশ পয়েন্ট</span><b id="stPts">—</b></div>
             <div class="stat-box"><span>ট্রায়াঙ্গল</span><b id="stTris">—</b></div>
             <div class="stat-box"><span>FPS</span><b id="stFps">—</b></div>
@@ -497,7 +497,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
             <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" width="36" height="36"><circle cx="24" cy="24" r="21" stroke="#0B7A5C" stroke-width="3"/><circle cx="17" cy="21" r="2.6" fill="#0E1B2C"/><circle cx="31" cy="21" r="2.6" fill="#0E1B2C"/><path d="M16 31c2.5 3 5.2 4.2 8 4.2S29.5 34 32 31" stroke="#12324F" stroke-width="3" stroke-linecap="round"/><path d="M8 24h5M35 24h5" stroke="#0B7A5C" stroke-width="3" stroke-linecap="round"/></svg></div>
             <div>
               <b style="display:block;">FaceMove Pro</b>
-              <span style="font-size:.85rem;color:var(--muted);">Developer: <b style="color:var(--ink);">MEHEBUB HASAN SHIMUL</b><br />সংস্করণ <span id="aboutVer">v13.0.0</span> • প্যাকেজ: com.cyberteamhelp.facemovepro<br />সব প্রসেসিং আপনার ডিভাইসেই হয় — ছবি কোথাও আপলোড হয় না।</span>
+              <span style="font-size:.85rem;color:var(--muted);">Developer: <b style="color:var(--ink);">MEHEBUB HASAN SHIMUL</b><br />সংস্করণ <span id="aboutVer">v14.0.0</span> • প্যাকেজ: com.cyberteamhelp.facemovepro<br />সব প্রসেসিং আপনার ডিভাইসেই হয় — ছবি কোথাও আপলোড হয় না।</span>
             </div>
           </div>
         </div>
@@ -536,7 +536,7 @@ maxYaw:34,speed:6,blinkDur:220,realism:0.7,smoothAmt:0.65,detail:0.6,
 brow:0,smile:0,mouth:0,
 faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
 eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:9.5,
-meshLm:null,meshPts:null,meshTris:null,meshAdj:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshZ:null,meshBrow:null,meshSmile:null,meshMouth:null,prevDest:null,prevDestVer:-1,meshVer:0,lastMeshDetect:0,detectRetries:0,
+meshLm:null,meshPts:null,meshTris:null,meshAdj:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshZ:null,meshBrow:null,meshSmile:null,meshMouth:null,prevDest:null,prevDestVer:-1,meshVer:0,gridField:null,meshBase:0,lastMeshDetect:0,detectRetries:0,
 skinL:null,skinR:null,
 source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false,
 quality:"high",qualityCap:1150,autoDetect:true,showHud:true,devOverlay:false,wireframe:false,warpStrength:1,smoothPasses:2,fps:0,renderMs:0};
@@ -763,6 +763,10 @@ function buildMesh(lm){
   for(var key in SMILE_VEC)SM[+key]=SMILE_VEC[key];
   for(i=0;i<MOUTH_LOW.length;i++)if(MOUTH_LOW[i]<lm.length)MO[MOUTH_LOW[i]]=1;
   for(i=0;i<MOUTH_UP.length;i++)if(MOUTH_UP[i]<lm.length)MO[MOUTH_UP[i]]=-0.45;
+  /* points [0, baseCount) are the REAL data points (landmarks + anchor rings +
+     border). Subdivision midpoints are added after this; the v14 grid field
+     samples only the real points' displacements. */
+  var baseCount=pts.length;
   var tris0=triangulate(pts);
   /* ---- SUBDIVISION (the anti-tear core) ----
      Every face-interior triangle is split into 4 smaller ones through its edge
@@ -813,7 +817,68 @@ function buildMesh(lm){
   state.meshAdj=adj;
   state.prevDest=null;state.prevDestVer=-1;
   state.meshCx=cx;state.meshCy=cy;
+  state.meshBase=baseCount;
   state.meshVer++;
+  buildGridField(cx,cy,rxN,ryN,baseCount);
+}
+/* ================================================================
+   SMOOTH-FIELD GRID (v14 — the structural anti-tear change).
+   WHY the face still tore in v13: the renderer drew each Delaunay
+   triangle on its own, and its no-tear guard blended UNSAFE triangles
+   back toward their source position INDEPENDENTLY of their neighbours.
+   Two neighbours then no longer shared the same edge, so cracks opened
+   between them; and the big silhouette triangles smeared dark hair /
+   beard pixels across the jaw, ear and neck — the black torn wedges in
+   the user's screenshots and video.
+   v14 removes per-triangle drawing from the render path. The mesh
+   points only DEFINE a displacement field; a regular grid laid over
+   the face samples that field by inverse-distance weighting of the
+   K nearest mesh points (weights precomputed once per photo, here).
+   Neighbouring grid cells share their corner vertices EXACTLY, so the
+   warped surface is one continuous sheet by construction — there are
+   no independently-treated pieces left that could separate. A boundary
+   fade pins the grid edge to zero displacement, so the moving region
+   melts into the still photo with no seam line. */
+function buildGridField(cx,cy,rx,ry,baseCount){
+  state.gridField=null;
+  var pts=state.meshPts;
+  if(!pts||baseCount<10)return;
+  var gx0=clamp(cx-rx*2.2,0,1), gx1=clamp(cx+rx*2.2,0,1);
+  var gy0=clamp(cy-ry*2.0,0,1), gy1=clamp(cy+ry*2.15,0,1);
+  var gw=gx1-gx0, gh=gy1-gy0;
+  if(gw<0.06||gh<0.06)return;
+  var cell=0.0115;
+  var nx=Math.max(20,Math.min(76,Math.round(gw/cell)));
+  var ny=Math.max(20,Math.min(88,Math.round(gh/cell)));
+  var nv=(nx+1)*(ny+1), K=9;
+  var xs=new Float32Array(nv), ys=new Float32Array(nv), fade=new Float32Array(nv);
+  var idx=new Int32Array(nv*K), wts=new Float32Array(nv*K);
+  var eps=0.00008; /* IDW softening ~ (0.9% of photo width)^2 */
+  for(var r=0;r<=ny;r++){
+    for(var c=0;c<=nx;c++){
+      var j=r*(nx+1)+c;
+      var x=gx0+gw*c/nx, y=gy0+gh*r/ny;
+      xs[j]=x; ys[j]=y;
+      var fx=Math.min(x-gx0,gx1-x)/(gw*0.16), fy=Math.min(y-gy0,gy1-y)/(gh*0.16);
+      fade[j]=smooth(Math.min(fx,fy));
+      /* K nearest real mesh points, brute force — runs once per photo */
+      var bestD=[], bestI=[], q, p;
+      for(q=0;q<K;q++){bestD.push(1e18);bestI.push(-1);}
+      for(p=0;p<baseCount;p++){
+        var ddx=pts[p].x-x, ddy=pts[p].y-y, d2=ddx*ddx+ddy*ddy;
+        if(d2<bestD[K-1]){
+          var ins=K-1;
+          while(ins>0&&bestD[ins-1]>d2){bestD[ins]=bestD[ins-1];bestI[ins]=bestI[ins-1];ins--;}
+          bestD[ins]=d2;bestI[ins]=p;
+        }
+      }
+      var sum=0;
+      for(q=0;q<K;q++){var wgt=bestI[q]<0?0:1/(bestD[q]+eps);wts[j*K+q]=wgt;idx[j*K+q]=Math.max(bestI[q],0);sum+=wgt;}
+      if(sum>0)for(q=0;q<K;q++)wts[j*K+q]/=sum;
+    }
+  }
+  state.gridField={gx0:gx0,gy0:gy0,gw:gw,gh:gh,nx:nx,ny:ny,xs:xs,ys:ys,fade:fade,idx:idx,wts:wts,K:K,
+    dx:new Float32Array(nv),dy:new Float32Array(nv),tx:new Float32Array(nv),ty:new Float32Array(nv)};
 }
 /* keep the fallback sliders/markers in sync with the detected face */
 function deriveFromLandmarks(lm){
@@ -893,7 +958,7 @@ dragMarker(markR,state.eyeR);
 /* ---------- sources ---------- */
 function showSource(kind,label){
   state.source=kind;
-  if(state.meshLm){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshAdj=null;state.meshW=null;state.meshVer++;}
+  if(state.meshLm){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshAdj=null;state.meshW=null;state.gridField=null;state.meshBase=0;state.meshVer++;}
   hudMode.textContent="সোর্স: "+label;
 }
 function setImageSrc(url){bgImg.src=url;}
@@ -1114,17 +1179,20 @@ function kycTick(now){
 
 /* ================================================================
    RENDERER — Face Mesh warp (primary) + slice-warp fallback.
-   Mesh mode: the photo itself NEVER rotates. The head is warped as a
-   cylinder over the 478-point subdivided Delaunay mesh (angle-preserving, so
-   triangles cannot fold and shred the face), every point's movement
-   fades to zero just outside the face oval (hair, neck, shoulders
-   and background stay pixel-locked), a fold guard refuses to draw
-   any inverted/over-stretched triangle, and blink squashes the real
-   eye pixels toward the lid line.
+   Mesh mode: the photo itself NEVER rotates. The 478 landmarks define
+   a displacement field; a regular grid over the face samples that
+   field and is drawn as ONE continuous sheet of shared-corner cells
+   (v14 — per-triangle drawing is gone, so no crack can open between
+   independently handled pieces), the cylinder math is regularized so
+   silhouette stretch stays bounded at every angle, movement fades to
+   zero outside the face oval and at the grid boundary (hair, neck,
+   shoulders and background stay pixel-locked), and blink squashes
+   the real eye pixels toward the lid line.
    Fallback (no mesh): cylindrical slice warp of the head band,
    blink slides the photo's own eyelid skin down over the eye.
    ================================================================ */
 var tCan=document.createElement("canvas"),hCan=document.createElement("canvas");
+var gridBaseDisp=null;
 function sizeWork(w,h){if(tCan.width!==w||tCan.height!==h){tCan.width=w;tCan.height=h;}if(hCan.width!==w||hCan.height!==h){hCan.width=w;hCan.height=h;}}
 
 /* Destination (screen) position of every mesh point for the current yaw/pitch/blink.
@@ -1142,8 +1210,14 @@ function meshDestPoints(rect){
      compresses the face gently instead of stretching it until it breaks up —
      a single front photo simply has no real pixels for a 45° side view */
   var yawDeg=state.yaw, pitchDeg=state.pitch;
-  var yawEff=yawDeg*(1-0.22*Math.pow(Math.min(Math.abs(yawDeg)/45,1),2));
-  var pitchEff=pitchDeg*(1-0.18*Math.pow(Math.min(Math.abs(pitchDeg)/24,1),2));
+  var yawEff=yawDeg*(1-0.30*Math.pow(Math.min(Math.abs(yawDeg)/45,1),2));
+  var pitchEff=pitchDeg*(1-0.26*Math.pow(Math.min(Math.abs(pitchDeg)/24,1),2));
+  /* pose budget: yaw and pitch compressions multiply where they overlap
+     (the cheek/jaw corner); when BOTH are dragged to extremes the combined
+     demand would fold the field, so the pair is scaled back together.
+     Every automatic mode stays well under the budget and is untouched. */
+  var poseBudget=Math.abs(yawDeg)/45+Math.abs(pitchDeg)/24;
+  if(poseBudget>1.25){var pScale=1.25/poseBudget;yawEff*=pScale;pitchEff*=pScale;}
   var yawRad=yawEff*Math.PI/180, pitchRad=pitchEff*Math.PI/180;
   var sinY=Math.sin(yawRad), sinP=Math.sin(pitchRad);
   var maxDisp=rect.dw*0.105;
@@ -1161,20 +1235,28 @@ function meshDestPoints(rect){
     if(MO&&MO[i])ny+=mouthV*0.016*MO[i];
     if(b>0.003&&axis&&axis[i]){
       var ax=axis[i];
-      var t=(ax.bx-ax.ax)<1e-9?0:(nx-ax.ax)/(ax.bx-ax.ax);
+      var axSpan=ax.bx-ax.ax;var t=Math.abs(axSpan)<1e-9?0:(nx-ax.ax)/axSpan; /* signed span: also works when the eye corners come in mirrored order (selfie photos) */
       t=clamp(t,-0.2,1.2); /* never extrapolate the lid line far outside the eye — noisy landmarks used to fling eye pixels away */
       var yl=ax.ay+(ax.by-ax.ay)*t;
       ny=yl+(ny-yl)*(1-b*0.93);
     }
     if(w<=0.001&&(nx===p.x&&ny===p.y)){raw[i]={x:sx,y:sy};continue;}
     var bx=rect.dx+nx*rect.dw, by=rect.dy+ny*rect.dh;
-    var z=Z?Z[i]||0:0;
-    /* cylindrical yaw: angle advances uniformly — no fold-over, silhouette compresses naturally */
-    var u=clamp((bx-cx)/Rx,-1,1);
-    var wx=cx+Rx*Math.sin(Math.asin(u)+yawRad*0.62)+sinY*(-z)*rect.dw*0.15;
-    /* cylindrical pitch (nod) */
-    var v=clamp((by-cy)/Ry,-1,1);
-    var wy=cy+Ry*Math.sin(Math.asin(v)+pitchRad*0.60)+sinP*(-z)*rect.dh*0.18;
+    var z=clamp(Z?Z[i]||0:0,-0.35,0.35);
+    /* REGULARIZED cylinder (v14): the coordinate is shrunk by 0.86 BEFORE
+       asin(). The old un-shrunk asin() has an INFINITE derivative at the
+       silhouette (|u| -> 1), so cheek / jaw / ear points at the face edge
+       were stretched without bound — the smear that destroyed the face at
+       big angles no matter how much smoothing was added afterwards. The
+       shrunk form is still exactly identity at yaw 0, still compresses the
+       far side and eases the near side like a real turning head, but its
+       local stretch is bounded (about 1.4x max at the very edge) at every
+       angle, so there is nothing left to tear. */
+    var u=clamp((bx-cx)/Rx,-1,1)*0.86;
+    var wx=bx+(Rx/0.86)*(Math.sin(Math.asin(u)+yawRad*0.62)-u)+sinY*(-z)*rect.dw*0.12;
+    /* cylindrical pitch (nod) — same regularization */
+    var v=clamp((by-cy)/Ry,-1,1)*0.86;
+    var wy=by+(Ry/0.86)*(Math.sin(Math.asin(v)+pitchRad*0.60)-v)+sinP*(-z)*rect.dh*0.14;
     var dx=(wx-bx)*w*state.warpStrength, dy=(wy-by)*w*state.warpStrength;
     /* expression offsets ride along at full strength inside the face */
     dx+=(bx-sx)*Math.max(w,0.25); dy+=(by-sy)*Math.max(w,0.25);
@@ -1202,7 +1284,10 @@ function meshDestPoints(rect){
       }
       disp=nd;
     }
-    for(k2=0;k2<n;k2++)raw[k2]={x:rect.dx+pts[k2].x*rect.dw+disp[k2].x,y:rect.dy+pts[k2].y*rect.dh};
+    /* NOTE: the y term must add disp[k2].y too — a missing term here in v12/v13
+       silently threw away ALL vertical movement after smoothing, which is why
+       blink and nod did nothing in mesh mode and the eyes "never stayed right" */
+    for(k2=0;k2<n;k2++)raw[k2]={x:rect.dx+pts[k2].x*rect.dw+disp[k2].x,y:rect.dy+pts[k2].y*rect.dh+disp[k2].y};
   }
   /* temporal destination smoothing: each frame the mesh glides a fraction of the
      way to its new shape instead of jumping — micro-jitter and step-tearing are
@@ -1223,6 +1308,97 @@ function meshDestPoints(rect){
   return raw;
 }
 
+/* Sample the mesh displacement field onto the regular grid (v14).
+   Each grid vertex takes the inverse-distance-weighted average of its
+   K nearest mesh points' displacements, is faded to zero at the grid
+   boundary, then smoothed over the grid itself — so neighbouring
+   vertices can never be pulled far apart and local stretch stays
+   gentle and even everywhere, including the jaw, ears and neck. */
+function gridDestPoints(rect,dest){
+  var gf=state.gridField, pts=state.meshPts, base=state.meshBase;
+  if(!gf||!pts||base<1)return null;
+  if(!gridBaseDisp||gridBaseDisp.length<base*2)gridBaseDisp=new Float32Array(base*2);
+  var i,j,q;
+  for(i=0;i<base;i++){
+    gridBaseDisp[i*2]=dest[i].x-(rect.dx+pts[i].x*rect.dw);
+    gridBaseDisp[i*2+1]=dest[i].y-(rect.dy+pts[i].y*rect.dh);
+  }
+  var nv=gf.xs.length, K=gf.K, dxA=gf.dx, dyA=gf.dy;
+  for(j=0;j<nv;j++){
+    var ax=0, ay=0, o=j*K;
+    for(q=0;q<K;q++){
+      var bi=gf.idx[o+q]*2, wgt=gf.wts[o+q];
+      ax+=wgt*gridBaseDisp[bi]; ay+=wgt*gridBaseDisp[bi+1];
+    }
+    var f=gf.fade[j];
+    dxA[j]=ax*f; dyA[j]=ay*f;
+  }
+  var nx=gf.nx, ny=gf.ny, txA=gf.tx, tyA=gf.ty;
+  for(var pass=0;pass<3;pass++){
+    for(var r=0;r<=ny;r++){
+      for(var c=0;c<=nx;c++){
+        var jj=r*(nx+1)+c, sx=0, sy=0, cnt=0;
+        if(c>0){sx+=dxA[jj-1];sy+=dyA[jj-1];cnt++;}
+        if(c<nx){sx+=dxA[jj+1];sy+=dyA[jj+1];cnt++;}
+        if(r>0){sx+=dxA[jj-(nx+1)];sy+=dyA[jj-(nx+1)];cnt++;}
+        if(r<ny){sx+=dxA[jj+(nx+1)];sy+=dyA[jj+(nx+1)];cnt++;}
+        txA[jj]=dxA[jj]*0.6+(sx/cnt)*0.4; tyA[jj]=dyA[jj]*0.6+(sy/cnt)*0.4;
+      }
+    }
+    var swp=dxA;dxA=txA;txA=swp; swp=dyA;dyA=tyA;tyA=swp;
+  }
+  /* copy the smoothed field back into the canonical buffers, re-applying
+     the boundary fade so the grid edge stays pinned to the still photo */
+  if(dxA!==gf.dx)for(j=0;j<nv;j++){gf.dx[j]=dxA[j]*gf.fade[j];gf.dy[j]=dyA[j]*gf.fade[j];}
+  else for(j=0;j<nv;j++){gf.dx[j]*=gf.fade[j];gf.dy[j]*=gf.fade[j];}
+  return gf;
+}
+
+/* Draw the warped face as ONE continuous grid sheet (v14 primary path).
+   Every cell is clipped to its true destination quad and textured with
+   an affine fit through three corners; because adjacent cells share
+   their corner vertices exactly, the quads tile the surface with no
+   gaps and no overlaps — a crack would need two cells to disagree
+   about a shared corner, which is impossible by construction. */
+function drawGridWarp(ctx,W,H,rect,dest){
+  var gf=gridDestPoints(rect,dest);
+  if(!gf)return false;
+  var nx=gf.nx, ny=gf.ny, xs=gf.xs, ys=gf.ys, dxA=gf.dx, dyA=gf.dy;
+  var drawn=0;
+  for(var r=0;r<ny;r++){
+    for(var c=0;c<nx;c++){
+      var j00=r*(nx+1)+c, j10=j00+1, j01=j00+nx+1, j11=j01+1;
+      var m=Math.max(Math.abs(dxA[j00]),Math.abs(dyA[j00]),Math.abs(dxA[j10]),Math.abs(dyA[j10]),Math.abs(dxA[j01]),Math.abs(dyA[j01]),Math.abs(dxA[j11]),Math.abs(dyA[j11]));
+      if(m<0.12)continue;
+      var s00={x:rect.dx+xs[j00]*rect.dw,y:rect.dy+ys[j00]*rect.dh};
+      var s10={x:rect.dx+xs[j10]*rect.dw,y:rect.dy+ys[j10]*rect.dh};
+      var s01={x:rect.dx+xs[j01]*rect.dw,y:rect.dy+ys[j01]*rect.dh};
+      var s11={x:rect.dx+xs[j11]*rect.dw,y:rect.dy+ys[j11]*rect.dh};
+      var d00={x:s00.x+dxA[j00],y:s00.y+dyA[j00]};
+      var d10={x:s10.x+dxA[j10],y:s10.y+dyA[j10]};
+      var d01={x:s01.x+dxA[j01],y:s01.y+dyA[j01]};
+      var d11={x:s11.x+dxA[j11],y:s11.y+dyA[j11]};
+      /* expand the clip quad 0.8px past its corners so antialiasing can
+         never open a hairline seam between two cells */
+      var gx=(d00.x+d10.x+d01.x+d11.x)/4, gy=(d00.y+d10.y+d01.y+d11.y)/4;
+      function expPt(d){var ex=d.x-gx, ey=d.y-gy, el=Math.sqrt(ex*ex+ey*ey)||1;return {x:d.x+ex/el*0.8,y:d.y+ey/el*0.8};}
+      var e00=expPt(d00), e10=expPt(d10), e01=expPt(d01), e11=expPt(d11);
+      var mm=affineFor(s00,s10,s01,e00,e10,e01);
+      if(!mm)continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(e00.x,e00.y);ctx.lineTo(e10.x,e10.y);ctx.lineTo(e11.x,e11.y);ctx.lineTo(e01.x,e01.y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.setTransform(mm[0],mm[1],mm[2],mm[3],mm[4],mm[5]);
+      ctx.drawImage(tCan,0,0);
+      ctx.restore();
+      drawn++;
+    }
+  }
+  return drawn>0;
+}
+
 function drawMeshWarp(ctx,W,H,rect){
   var el=activeMediaEl(),d=mediaDims();
   if(!el||!d||!state.meshPts||!state.meshTris)return false;
@@ -1236,9 +1412,14 @@ function drawMeshWarp(ctx,W,H,rect){
   var moving=Math.abs(state.yaw)>0.05||Math.abs(state.pitch)>0.05||state.blink>0.003||state.brow!==0||state.smile!==0||state.mouth!==0;
   if(!moving)return true;
   var pts=state.meshPts,tris=state.meshTris,dest=meshDestPoints(rect);
+  /* v14: the smooth-field GRID is the primary render path — one continuous
+     sheet, no per-triangle decisions, so no cracks. The per-triangle draw
+     below now runs ONLY as a safety fallback if no grid field exists. */
+  var usedGrid=false;
+  if(state.gridField&&state.meshBase>0){try{usedGrid=drawGridWarp(ctx,W,H,rect,dest);}catch(ge){usedGrid=false;}}
   var src=new Array(pts.length),i;
   for(i=0;i<pts.length;i++)src[i]={x:rect.dx+pts[i].x*rect.dw,y:rect.dy+pts[i].y*rect.dh};
-  for(var t=0;t<tris.length;t++){
+  if(!usedGrid)for(var t=0;t<tris.length;t++){
     var tr=tris[t];
     var s0=src[tr[0]],s1=src[tr[1]],s2=src[tr[2]];
     var d0=dest[tr[0]],d1=dest[tr[1]],d2=dest[tr[2]];
@@ -1560,7 +1741,7 @@ $("exportBtn").addEventListener("click",function(){
    repo and publish a new release with the new APK — every installed
    copy will offer the update on its own. Fails silently offline.
    ================================================================ */
-var APP_VERSION="13.0.0";
+var APP_VERSION="14.0.0";
 var UPDATE_JSON_URL="https://raw.githubusercontent.com/mehebubhasanshimul/face-move-blink-test-app/main/version.json";
 var RELEASE_API_URL="https://api.github.com/repos/mehebubhasanshimul/face-move-blink-test-app/releases/latest";
 var APK_URL="https://github.com/mehebubhasanshimul/face-move-blink-test-app/releases/latest/download/app-debug.apk";
@@ -1607,7 +1788,7 @@ $("curVer").textContent="v"+APP_VERSION;
 setTimeout(function(){checkUpdate(false);},1800);
 
 /* ================================================================
-   SETTINGS + DEVELOPER OPTIONS (v13) — every control below is wired
+   SETTINGS + DEVELOPER OPTIONS (v14) — every control below is wired
    to the live renderer/state above; nothing here is decorative.
    ================================================================ */
 var devLogEl=$("devLog");
