@@ -208,15 +208,19 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু ফেস ঘুরবে</h2>
-        <p class="sub">ব্যাকগ্রাউন্ড ও শরীর স্থির থাকবে; শুধু মুখের অংশটা ছায়া ও গভীরতাসহ স্মুথভাবে ঘুরবে।</p>
+        <h2>হেড মুভমেন্ট — মাথা ও ঘাড় নড়বে</h2>
+        <p class="sub">ছবি নিজে ঘুরবে না, কোনো সার্কেল বা দাগও দেখা যাবে না — ব্যাকগ্রাউন্ড স্থির রেখে শুধু মাথা ও ঘাড় স্মুথভাবে ডানে-বামে ও ওপরে-নিচে নড়বে।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
           <button class="btn" id="rightBtn" type="button">Turn Right ▶</button>
         </div>
+        <div class="move-grid" style="margin-top:8px;grid-template-columns:1fr 1fr">
+          <button class="btn" id="upBtn" type="button">▲ মাথা ওপরে</button>
+          <button class="btn" id="downBtn" type="button">▼ মাথা নিচে</button>
+        </div>
         <div class="slider-row"><label for="yawSlider">ম্যানুয়াল কোণ (বাম ↔ ডান) <output id="yawOut">0°</output></label><input type="range" id="yawSlider" min="-45" max="45" step="1" value="0" /></div>
-        <div class="slider-row"><label for="pitchSlider">মাথা ওঠা-নামা (ওপর ↔ নিচ) <output id="pitchOut">0°</output></label><input type="range" id="pitchSlider" min="-18" max="18" step="1" value="0" /></div>
+        <div class="slider-row"><label for="pitchSlider">মাথা ওঠা-নামা (ওপর ↔ নিচ) <output id="pitchOut">0°</output></label><input type="range" id="pitchSlider" min="-24" max="24" step="1" value="0" /></div>
         <div class="slider-row"><label for="maxYaw">সর্বোচ্চ ঘূর্ণন <output id="maxYawOut">38°</output></label><input type="range" id="maxYaw" min="15" max="45" step="1" value="38" /></div>
         <div class="slider-row"><label for="speed">মুভমেন্ট স্পিড <output id="speedOut">6</output></label><input type="range" id="speed" min="1" max="10" step="1" value="6" /></div>
         <div class="slider-row"><label for="realism">রিয়েলিজম (ছায়া + গভীরতা) <output id="realismOut">70%</output></label><input type="range" id="realism" min="0" max="100" step="5" value="70" /></div>
@@ -224,15 +228,15 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
 
       <section class="panel" data-panel="eyes" aria-label="চোখ ও ফেস ফ্রেম">
         <h2>চোখ ও ফেস ফ্রেম — ঠিক জায়গায় বসান</h2>
-        <p class="sub"><b>অটো ফেস</b> বোতাম চাপলেই মুখ ও দুই চোখ নিজে নিজে খুঁজে বসে যাবে। মিল না হলে প্রিভিউর ওপরের <b>গোল মার্কার দুটো আঙুল দিয়ে টেনে</b> ঠিক আসল চোখের ওপর বসিয়ে দিন — ব্লিঙ্ক তখন ঠিক চোখের ওপরেই হবে।</p>
+        <p class="sub"><b>অটো ফেস</b> বোতাম চাপলেই মুখ ও দুই চোখ নিজে নিজে খুঁজে বসে যাবে — প্রিভিউতে কোনো দাগ বা সার্কেল দেখা যাবে না। মিল না হলে নিচে <b>গাইড ও মার্কার চালু</b> করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে আবার বন্ধ করে দিন।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="detectBtn2" type="button">অটো ফেস ডিটেক্ট করুন</button>
-          <button class="btn grow" id="guideBtn" type="button" aria-pressed="true">গাইড ও মার্কার: চালু</button>
+          <button class="btn grow" id="guideBtn" type="button" aria-pressed="false">গাইড ও মার্কার: বন্ধ</button>
         </div>
-        <div class="slider-row"><label for="faceW">ফ্রেমের প্রস্থ <output id="faceWOut">62%</output></label><input type="range" id="faceW" min="34" max="92" step="1" value="62" /></div>
-        <div class="slider-row"><label for="faceH">ফ্রেমের উচ্চতা <output id="faceHOut">68%</output></label><input type="range" id="faceH" min="36" max="94" step="1" value="68" /></div>
+        <div class="slider-row"><label for="faceW">ফ্রেমের প্রস্থ <output id="faceWOut">66%</output></label><input type="range" id="faceW" min="34" max="92" step="1" value="66" /></div>
+        <div class="slider-row"><label for="faceH">ফ্রেমের উচ্চতা <output id="faceHOut">80%</output></label><input type="range" id="faceH" min="36" max="96" step="1" value="80" /></div>
         <div class="slider-row"><label for="faceX">ফ্রেমের অবস্থান (বাম ↔ ডান) <output id="faceXOut">50%</output></label><input type="range" id="faceX" min="25" max="75" step="1" value="50" /></div>
-        <div class="slider-row"><label for="faceY">ফ্রেমের অবস্থান (ওপর ↔ নিচ) <output id="faceYOut">43%</output></label><input type="range" id="faceY" min="24" max="62" step="1" value="43" /></div>
+        <div class="slider-row"><label for="faceY">ফ্রেমের অবস্থান (ওপর ↔ নিচ) <output id="faceYOut">46%</output></label><input type="range" id="faceY" min="24" max="62" step="1" value="46" /></div>
         <div class="slider-row"><label for="eyeY">দুই চোখের উচ্চতা <output id="eyeYOut">45%</output></label><input type="range" id="eyeY" min="20" max="70" step="0.5" value="45" /></div>
         <div class="slider-row"><label for="eyeGap">দুই চোখের দূরত্ব <output id="eyeGapOut">10.5%</output></label><input type="range" id="eyeGap" min="5" max="20" step="0.5" value="10.5" /></div>
         <div class="slider-row"><label for="eyeW">চোখের প্রস্থ <output id="eyeWOut">12%</output></label><input type="range" id="eyeW" min="6" max="22" step="0.5" value="12" /></div>
@@ -313,7 +317,7 @@ var srcMsg=$("srcMsg"),expMsg=$("expMsg"),seqStatus=$("seqStatus");
 var state={yaw:0,yawT:0,pitch:0,pitchT:0,blink:0,blinking:false,blinkStart:0,autoBlink:false,nextBlinkAt:0,
 aiSync:false,aiStart:0,lastPhase:0,liveAuto:false,liveAutoStart:0,autoLR:false,autoLRStart:0,autoSeq:false,autoSeqStart:0,autoPeriod:5200,
 maxYaw:38,speed:6,blinkDur:220,realism:0.7,
-faceCx:50,faceCy:43,faceW:62,faceH:68,guide:true,
+faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
 eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:12,
 skinL:null,skinR:null,
 source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false};
@@ -365,9 +369,13 @@ function lidGradient(skin){
 }
 function layoutFace(){
   var fw=frame.clientWidth,fh=frame.clientHeight;if(!fw||!fh)return;
-  var clip="ellipse("+(state.faceW/2)+"% "+(state.faceH/2)+"% at "+state.faceCx+"% "+state.faceCy+"%)";
-  faceLayer.style.clipPath=clip;faceLayer.style.webkitClipPath=clip;
-  faceLayer.style.transformOrigin=state.faceCx+"% "+state.faceCy+"%";
+  /* soft feathered mask instead of a hard clip: no visible circle/edge on the photo,
+     the moving head+neck region melts into the still background */
+  faceLayer.style.clipPath="none";faceLayer.style.webkitClipPath="none";
+  var mask="radial-gradient(ellipse "+(state.faceW*0.75)+"% "+(state.faceH*0.75)+"% at "+state.faceCx+"% "+state.faceCy+"%, #000 68%, rgba(0,0,0,.9) 84%, transparent 99%)";
+  faceLayer.style.webkitMaskImage=mask;faceLayer.style.maskImage=mask;
+  /* pivot at the neck (below the face centre) so the head turns around the neck, not the photo */
+  faceLayer.style.transformOrigin=state.faceCx+"% "+(state.faceCy+state.faceH*0.30)+"%";
   faceGuide.style.width=state.faceW+"%";faceGuide.style.height=state.faceH+"%";
   faceGuide.style.left=(state.faceCx-state.faceW/2)+"%";faceGuide.style.top=(state.faceCy-state.faceH/2)+"%";
   faceGuide.style.display=state.guide?"block":"none";
@@ -545,6 +553,9 @@ function showResult(url){var box=$("resultBox");box.style.display="block";$("res
 function manualYaw(v){state.yawT=v;$("yawSlider").value=Math.round(v);$("yawOut").textContent=Math.round(v)+"°";}
 $("leftBtn").addEventListener("click",function(){manualYaw(-state.maxYaw);});
 $("rightBtn").addEventListener("click",function(){manualYaw(state.maxYaw);});
+function manualPitch(v){state.pitchT=v;$("pitchSlider").value=Math.round(v);$("pitchOut").textContent=Math.round(v)+"°";}
+$("upBtn").addEventListener("click",function(){manualPitch(-16);});
+$("downBtn").addEventListener("click",function(){manualPitch(16);});
 $("centerBtn").addEventListener("click",function(){manualYaw(0);state.pitchT=0;$("pitchSlider").value=0;$("pitchOut").textContent="0°";});
 $("yawSlider").addEventListener("input",function(e){state.yawT=parseFloat(e.target.value);$("yawOut").textContent=e.target.value+"°";});
 $("pitchSlider").addEventListener("input",function(e){state.pitchT=parseFloat(e.target.value);$("pitchOut").textContent=e.target.value+"°";});
@@ -651,14 +662,16 @@ function loop(now){
     if((state.lastPhase<0.25&&phase>=0.25)||(state.lastPhase<0.75&&phase>=0.75)||(phase<state.lastPhase&&state.lastPhase>0.9))startBlink(now);
     state.lastPhase=phase;$("yawSlider").value=Math.round(state.yawT);$("yawOut").textContent=Math.round(state.yawT)+"°";
   }
-  var f=Math.min(1,dt*(0.0022+state.speed*0.0016));
+  var f=Math.min(1,dt*(0.0012+state.speed*0.0011));
   state.yaw+=(state.yawT-state.yaw)*f;
   state.pitch+=(state.pitchT-state.pitch)*f;
   if(state.autoBlink&&!state.blinking&&now>=state.nextBlinkAt){startBlink(now);state.nextBlinkAt=now+1800+Math.random()*2800;}
   if(state.blinking){var p=(now-state.blinkStart)/state.blinkDur;if(p>=1){state.blinking=false;state.blink=0;}else state.blink=Math.sin(p*Math.PI);}
 
   var shiftX=state.yaw*0.55*state.realism;
-  faceLayer.style.transform="rotateY("+state.yaw.toFixed(2)+"deg) rotateX("+state.pitch.toFixed(2)+"deg) translateX("+shiftX.toFixed(1)+"px)";
+  /* neck follows the head: dips a little when looking down, lifts when looking up */
+  var shiftY=state.pitch*0.9*state.realism+Math.abs(state.yaw)*0.05;
+  faceLayer.style.transform="rotateY("+state.yaw.toFixed(2)+"deg) rotateX("+state.pitch.toFixed(2)+"deg) translateX("+shiftX.toFixed(1)+"px) translateY("+shiftY.toFixed(1)+"px)";
   var t=state.yaw/45,r=state.realism;
   var darkL=Math.max(0,t)*0.42*r,darkR=Math.max(0,-t)*0.42*r,lightC=(1-Math.abs(t))*0.06;
   faceShade.style.background="linear-gradient(90deg, rgba(0,0,0,"+darkR.toFixed(3)+") 0%, rgba(255,255,255,"+lightC.toFixed(3)+") 50%, rgba(0,0,0,"+darkL.toFixed(3)+") 100%)";
@@ -688,6 +701,8 @@ $("exportBtn").addEventListener("click",function(){
   var W=720,H=864;
   var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
   var ctx=canvas.getContext("2d");var chunks=[];
+  var fCan=document.createElement("canvas");fCan.width=W;fCan.height=H;
+  var fctx=fCan.getContext("2d");
   var rec=new MediaRecorder(canvas.captureStream(30),{mimeType:"video/webm"});
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data);};
   var rafId=0;
@@ -699,21 +714,30 @@ $("exportBtn").addEventListener("click",function(){
   function draw(now){
     ctx.fillStyle="#07131F";ctx.fillRect(0,0,W,H);
     try{ctx.drawImage(bgEl,dx,dy,dw,dh);}catch(e){}
-    var cx=MX(state.faceCx),cy=MY(state.faceCy),rx=state.faceW/100*dw/2,ry=state.faceH/100*dh/2;
-    ctx.save();
-    ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.clip();
+    var cx=MX(state.faceCx),cy=MY(state.faceCy),rx=state.faceW*0.75/100*dw,ry=state.faceH*0.75/100*dh;
+    var px=cx,py=MY(state.faceCy+state.faceH*0.30);
+    fctx.clearRect(0,0,W,H);
+    fctx.save();
     var rad=state.yaw*Math.PI/180,radX=state.pitch*Math.PI/180;
-    ctx.translate(cx+state.yaw*0.55*state.realism*(W/400),cy);
-    ctx.transform(Math.max(Math.cos(rad),0.22),Math.sin(radX)*0.25,-Math.sin(rad)*0.38,Math.max(Math.cos(radX),0.6),0,0);
-    ctx.translate(-cx,-cy);
-    try{ctx.drawImage(faceEl,dx,dy,dw,dh);}catch(e){}
+    fctx.translate(px+state.yaw*0.55*state.realism*(W/400),py+(state.pitch*0.9*state.realism+Math.abs(state.yaw)*0.05)*(H/800));
+    fctx.transform(Math.max(Math.cos(rad),0.22),Math.sin(radX)*0.25,-Math.sin(rad)*0.38,Math.max(Math.cos(radX),0.6),0,0);
+    fctx.translate(-px,-py);
+    try{fctx.drawImage(faceEl,dx,dy,dw,dh);}catch(e){}
+    fctx.restore();
     var t2=state.yaw/45,r2=state.realism;
-    var g=ctx.createLinearGradient(cx-rx,0,cx+rx,0);
+    var g=fctx.createLinearGradient(cx-rx,0,cx+rx,0);
     g.addColorStop(0,"rgba(0,0,0,"+(Math.max(0,-t2)*0.42*r2).toFixed(3)+")");
     g.addColorStop(0.5,"rgba(0,0,0,0)");
     g.addColorStop(1,"rgba(0,0,0,"+(Math.max(0,t2)*0.42*r2).toFixed(3)+")");
-    ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-ry,rx*2,ry*2);
-    ctx.restore();
+    fctx.fillStyle=g;fctx.fillRect(cx-rx,cy-ry,rx*2,ry*2);
+    /* feathered edge: the moving head melts into the background, no circle line */
+    fctx.globalCompositeOperation="destination-in";
+    fctx.save();fctx.translate(cx,cy);fctx.scale(1,ry/rx);
+    var mg=fctx.createRadialGradient(0,0,rx*0.5,0,0,rx);
+    mg.addColorStop(0,"rgba(0,0,0,1)");mg.addColorStop(0.68,"rgba(0,0,0,0.95)");mg.addColorStop(0.84,"rgba(0,0,0,0.55)");mg.addColorStop(1,"rgba(0,0,0,0)");
+    fctx.fillStyle=mg;fctx.fillRect(-rx,-rx,rx*2,rx*2);
+    fctx.restore();fctx.globalCompositeOperation="source-over";
+    ctx.drawImage(fCan,0,0);
     if(state.blink>0.02){
       [[state.eyeL,state.skinL],[state.eyeR,state.skinR]].forEach(function(cfg){
         var eye=cfg[0],skin=cfg[1];
