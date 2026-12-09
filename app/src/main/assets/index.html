@@ -121,8 +121,25 @@ html[data-theme="dark"] .kyc-result.pass{background:#123A30;color:#7CF2CD}
 
 /* ---------- Bottom tab bar (app style) ---------- */
 .tabbar{flex:none;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(10,25,40,.14);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.tabbar-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 7px;min-height:var(--tabbar-h)}
+.tabbar-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.ai-hero{background:linear-gradient(135deg,#0B1D2E,#0B7A5C);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.ai-hero h3{margin:0 0 6px;font-size:1.05rem}
+.ai-hero p{margin:0;opacity:.92;font-size:.9rem;line-height:1.5}
+.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.style-card{border:2px solid var(--line);background:var(--panel-2);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;font:inherit}
+.style-card b{display:block;font-size:.92rem}
+.style-card span{font-size:.78rem;color:var(--muted)}
+.style-card.active{border-color:var(--accent);background:var(--chip)}
+.ai-progress{display:none;margin-top:14px}
+.ai-progress.show{display:block}
+.progress-track{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0%;background:var(--accent);transition:width .2s linear}
+.ai-steps{display:grid;gap:8px;margin-top:12px}
+.ai-step{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--panel-2);border-radius:12px;padding:10px 12px;font-weight:600;font-size:.9rem}
+.ai-step .n{width:26px;height:26px;border-radius:50%;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;flex:none}
+.ai-step.done .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ai-step.active{border-color:var(--accent)}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.70rem;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;min-height:var(--tabbar-h);text-align:center}
 .tab svg{width:22px;height:22px}
 .tab.active{color:var(--accent)}
 .tab.active svg{color:var(--accent)}
@@ -255,6 +272,37 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="btnrow"><button class="btn navy grow" id="aiBtn" type="button" aria-pressed="false">AI Sync: বন্ধ</button></div>
       </section>
 
+      <section class="panel" data-panel="aivideo" aria-label="AI ভিডিও">
+        <div class="ai-hero">
+          <h3>AI Video — সরাসরি অ্যাপে, নোটবুক ছাড়া</h3>
+          <p>আলাদা Colab নোটবুক লাগবে না। এই অ্যাপের ভিতর থেকেই এক ক্লিকে ছবি থেকে মাথা নাড়ানো + ব্লিঙ্কসহ ১০ সেকেন্ডের রিয়েল-মুভমেন্ট ভিডিও তৈরি হবে।</p>
+        </div>
+        <h2>১. মোশন স্টাইল বেছে নিন</h2>
+        <p class="sub">যে ছবিটা ওপরে লোড করেছেন সেটাই ব্যবহার হবে। আগে <b>অটো ফেস</b> চেপে ফেস ডিটেক্ট করে নিলে রেজাল্ট সবচেয়ে ভালো হবে।</p>
+        <div class="style-grid" id="aiStyleGrid">
+          <button class="style-card" type="button" data-style="calm"><b>Calm</b><span>হালকা নড়াচড়া<br>সবচেয়ে ন্যাচারাল</span></button>
+          <button class="style-card active" type="button" data-style="natural"><b>Natural</b><span>বাম-ডান + ব্লিঙ্ক<br>রিয়েল লুক</span></button>
+          <button class="style-card" type="button" data-style="lively"><b>Lively</b><span>বেশি মুভমেন্ট<br>KYC টাইপ</span></button>
+        </div>
+
+        <h2 style="margin-top:16px;">২. ভিডিও তৈরি করুন</h2>
+        <p class="sub">বাটনে চাপলেই অ্যাপ নিজে সিকোয়েন্স চালাবে — <b>Center → Left → Center → Right → Up/Down → Blink</b> — আর পুরোটা রেকর্ড করে ডাউনলোডের জন্য রেডি করবে।</p>
+        <div class="btnrow">
+          <button class="btn primary grow" id="aiVideoBtn" type="button" style="min-height:56px;font-size:1.02rem;">AI Video তৈরি করুন — ১০ সেকেন্ড</button>
+        </div>
+        <div class="ai-progress" id="aiProgressWrap">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:6px;"><span id="aiProgressLabel">তৈরি হচ্ছে…</span><span id="aiProgressPct">0%</span></div>
+          <div class="progress-track"><i id="aiProgressBar"></i></div>
+          <div class="ai-steps">
+            <div class="ai-step" id="aiStep1"><span class="n">1</span> ফেস ডিটেক্ট ও ম্যাপিং</div>
+            <div class="ai-step" id="aiStep2"><span class="n">2</span> AI মোশন প্রয়োগ — মাথা ও চোখ</div>
+            <div class="ai-step" id="aiStep3"><span class="n">3</span> ভিডিও রেন্ডার ও রেকর্ড</div>
+          </div>
+        </div>
+        <p class="msg" id="aiMsg" role="status"></p>
+        <p class="hint">ভিডিও তৈরি শেষ হলে ওপরে প্রিভিউর নিচে ডাউনলোড বাটন আসবে। ছবি অ্যাপের বাইরে কোথাও যায় না — সব কাজ আপনার ফোনেই হয়, তাই নোটবুক বা সার্ভার লাগে না।</p>
+      </section>
+
       <section class="panel" data-panel="kyc" aria-label="KYC ও ভিডিও">
         <h2>KYC Liveness Check</h2>
         <p class="sub">ধাপে ধাপে নির্দেশনা আসবে — Start চাপলেই মুখ নিজে নির্দেশনা অনুযায়ী ঘুরবে এবং প্রতিটি ধাপ যাচাই হবে।</p>
@@ -287,6 +335,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <button class="tab active" type="button" data-tab="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>মুভমেন্ট</button>
     <button class="tab" type="button" data-tab="eyes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>চোখ ও ব্লিঙ্ক</button>
     <button class="tab" type="button" data-tab="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>অটো লাইভ</button>
+    <button class="tab" type="button" data-tab="aivideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>AI ভিডিও</button>
     <button class="tab" type="button" data-tab="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>KYC ও ভিডিও</button>
   </div>
 </nav>
@@ -656,6 +705,85 @@ $("autoSeqBtn").addEventListener("click",function(){var on=!state.autoSeq;stopAl
 $("autoStopBtn").addEventListener("click",function(){stopAllAuto();stopKyc(false);manualYaw(0);state.pitchT=0;});
 $("autoSpeed").addEventListener("input",function(e){var v=parseInt(e.target.value,10);state.autoPeriod=v===1?7600:(v===3?3400:5200);$("autoSpeedOut").textContent=v===1?"ধীর":(v===3?"দ্রুত":"মাঝারি");});
 $("dlSourceBtn").addEventListener("click",function(){var html="<!doctype html>\n"+document.documentElement.outerHTML;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="index.html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);setMsg(expMsg,"index.html ডাউনলোড হয়েছে — GitHub রিপোতে আপলোড করতে পারবেন।");});
+
+/* ---------- AI Video — in-app generator (no notebook) ---------- */
+var aiStyle="natural", aiBusy=false;
+document.querySelectorAll("#aiStyleGrid .style-card").forEach(function(c){
+  c.addEventListener("click",function(){
+    document.querySelectorAll("#aiStyleGrid .style-card").forEach(function(x){x.classList.remove("active");});
+    c.classList.add("active"); aiStyle=c.getAttribute("data-style");
+  });
+});
+function setAiStep(n,cls){
+  [1,2,3].forEach(function(i){
+    var el=$("aiStep"+i); if(!el)return;
+    el.classList.toggle("done", i<n || cls==="done");
+    el.classList.toggle("active", i===n && cls!=="done");
+    if(cls==="done") el.classList.add("done");
+  });
+}
+$("aiVideoBtn").addEventListener("click",function(){
+  if(aiBusy) return;
+  if(typeof MediaRecorder==="undefined" || !HTMLCanvasElement.prototype.captureStream){
+    setMsg($("aiMsg"),"এই ব্রাউজারে ভিডিও তৈরি সাপোর্ট নেই — Chrome দিয়ে খুলুন।",true); return;
+  }
+  var d=mediaDims();
+  if(!d){ setMsg($("aiMsg"),"আগে একটা ছবি লোড করুন, তারপর আবার চাপুন।",true); return; }
+  stopAllAuto();
+  if(!state.autoBlink) $("autoBlinkBtn").click();
+  if(!state.meshLm){ detectFace(true); setMsg($("aiMsg"),"ফেস ডিটেক্ট করা হচ্ছে — ২ সেকেন্ড পর আবার তৈরি শুরু হবে…"); }
+  aiBusy=true;
+  var btn=this; btn.disabled=true; btn.textContent="AI Video তৈরি হচ্ছে…";
+  var wrap=$("aiProgressWrap"); wrap.classList.add("show");
+  var bar=$("aiProgressBar"), pct=$("aiProgressPct"), label=$("aiProgressLabel");
+  bar.style.width="0%"; pct.textContent="0%"; setAiStep(1,"");
+  setMsg($("aiMsg"),"সরাসরি অ্যাপে AI ভিডিও তৈরি হচ্ছে — নোটবুক লাগবে না। ১০ সেকেন্ড অপেক্ষা করুন।");
+  sampleSkin();
+  var amp = aiStyle==="calm"?0.55:(aiStyle==="lively"?1.2:0.95);
+  var pitchAmp = aiStyle==="calm"?0.5:(aiStyle==="lively"?1.15:0.9);
+  var W=720,H=864;
+  var c2=document.createElement("canvas"); c2.width=W; c2.height=H;
+  var ctx2=c2.getContext("2d"); var chunks=[];
+  var rec=null;
+  try{ rec=new MediaRecorder(c2.captureStream(30),{mimeType:"video/webm"}); }catch(e){
+    try{ rec=new MediaRecorder(c2.captureStream(30)); }catch(e2){ aiBusy=false; btn.disabled=false; btn.textContent="AI Video তৈরি করুন — ১০ সেকেন্ড"; setMsg($("aiMsg"),"রেকর্ডার চালু করা যায়নি।",true); return; }
+  }
+  rec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) chunks.push(ev.data); };
+  var rafId=0, startT=performance.now()+ (state.meshLm?0:900);
+  var blinkDone={a:false,b:false};
+  rec.onstop=function(){
+    cancelAnimationFrame(rafId); aiBusy=false; btn.disabled=false; btn.textContent="আবার AI Video তৈরি করুন — ১০ সেকেন্ড";
+    bar.style.width="100%"; pct.textContent="100%"; label.textContent="তৈরি শেষ!"; setAiStep(3,"done");
+    setMsg($("aiMsg"),"AI ভিডিও তৈরি শেষ — নিচে ডাউনলোড বাটন থেকে ভিডিওটি নিন।");
+    showResult(URL.createObjectURL(new Blob(chunks,{type:"video/webm"})));
+    manualYaw(0); state.pitchT=0;
+  };
+  var s=Math.max(W/d.w,H/d.h), dw=d.w*s, dh=d.h*s, dx=(W-dw)/2, dy=(H-dh)/2;
+  var rect={dx:dx,dy:dy,dw:dw,dh:dh};
+  function aiDraw(now){
+    var elapsed=now-startT;
+    if(elapsed<0){ rafId=requestAnimationFrame(aiDraw); return; }
+    if(rec.state==="inactive"){ try{rec.start(200);}catch(e){} }
+    var p=clamp(elapsed/10000,0,1);
+    var pctVal=Math.round(p*100);
+    bar.style.width=pctVal+"%"; pct.textContent=pctVal+"%";
+    if(p<0.12){ label.textContent="ফেস ম্যাপিং হচ্ছে…"; setAiStep(1,""); state.yawT=0; state.pitchT=0; }
+    else if(p<0.82){ label.textContent="AI মোশন চলছে — মাথা ও ব্লিঙ্ক…"; setAiStep(2,"");
+      var seqP=(p-0.12)/0.70;
+      var steps=[0,-state.maxYaw*amp,0,state.maxYaw*amp,0];
+      // smooth stepped yaw using existing helper
+      state.yawT=steppedTarget(steps, seqP);
+      state.pitchT=Math.sin(seqP*Math.PI*4)*6*pitchAmp;
+      if(seqP>0.22&&seqP<0.26&&!blinkDone.a){ blinkDone.a=true; startBlink(now); }
+      if(seqP>0.68&&seqP<0.72&&!blinkDone.b){ blinkDone.b=true; startBlink(now); }
+    } else { label.textContent="ভিডিও রেন্ডার শেষ হচ্ছে…"; setAiStep(3,""); state.yawT=0; state.pitchT=0; if(p>0.9&&p<0.92) startBlink(now); }
+    // sync main springs instantly toward target for preview + export render
+    drawScene(ctx2,W,H,rect);
+    if(elapsed<10000){ rafId=requestAnimationFrame(aiDraw); }
+    else if(rec.state==="recording"){ rec.stop(); }
+  }
+  rafId=requestAnimationFrame(aiDraw);
+});
 
 /* ---------- KYC liveness ---------- */
 var kycSteps=[
