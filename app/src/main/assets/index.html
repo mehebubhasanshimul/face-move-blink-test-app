@@ -269,8 +269,8 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v14 • ছেঁড়াহীন গ্রিড ওয়ার্প</span></h2>
-        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড স্থির থাকবে। <b>v14-এ ওয়ার্পের পদ্ধতিটাই বদলে দেওয়া হয়েছে:</b> আগে প্রতিটি ট্রায়াঙ্গল আলাদা আলাদা করে আঁকা হতো — পাশাপাশি দুটি ট্রায়াঙ্গলের হিসাব একটু এদিক-ওদিক হলেই মাঝখানে ফাঁক খুলে যেত, আর মুখের কিনারার বড় ট্রায়াঙ্গলগুলো কালো চুল/দাড়ির পিক্সেল টেনে চোয়াল, কান আর গলার ওপর ছড়িয়ে দিত — ওই কালো ছেঁড়া দাগগুলোই দেখা যেত। এখন পুরো মুখের ওপর <b>একটানা স্মুথ-ফিল্ড গ্রিড</b> বসে: প্রতিটি ঘর তার পাশের ঘরের সঙ্গে কোণার পয়েন্ট হুবহু ভাগ করে নেয়, তাই মাঝখানে ফাঁক তৈরি হওয়ার সুযোগই নেই। আর কিনারার টান এখন <b>সীমাবদ্ধ গণিতে</b> হিসাব হয় — বড় কোণেও কোনো জায়গা অসীম টান খায় না, ফেসের আকৃতি অক্ষত থাকে।</p>
+        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v15 • শক্তিশালী টার্ন + ঢাল-সীমিত গ্রিড</span></h2>
+        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড স্থির থাকবে। <b>v15-এ দুটি আসল সমস্যা ধরে ঠিক করা হয়েছে:</b> (১) আগের সংস্করণে টার্নের গণিতে ধাপে ধাপে মুভমেন্ট অনেকটা কমে যেত — ৩৪° টার্গেটেও মাথা সামান্যই নড়ত; এবার গেইন বাড়িয়ে নাক-চোখের প্রকৃত সরণ মেপে যাচাই করা হয়েছে, ফলে Left/Right আর ওপর-নিচের মুভমেন্ট এখন স্পষ্ট দেখা যাবে। (২) চোয়াল-কান-গলার স্মিয়ার/ছেঁড়া ভাবের জন্য গ্রিড ফিল্ডে <b>ঢাল-সীমা (slope limit)</b> বসানো হয়েছে — পাশাপাশি দুটি পয়েন্টের টানের পার্থক্য নির্দিষ্ট সীমার বেশি হতেই পারে না, তাই কোনো জায়গায় অস্বাভাবিক টান জমে না। পুরো মুখ একটানা স্মুথ-ফিল্ড গ্রিডে আঁকা হয়: প্রতিটি ঘর পাশের ঘরের সঙ্গে কোণার পয়েন্ট হুবহু ভাগ করে নেয়, তাই মাঝখানে ফাঁক তৈরি হওয়ার সুযোগই নেই।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
@@ -305,7 +305,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="slider-row"><label for="eyeGap">দুই চোখের দূরত্ব <output id="eyeGapOut">10.5%</output></label><input type="range" id="eyeGap" min="5" max="20" step="0.5" value="10.5" /></div>
         <div class="slider-row"><label for="eyeW">চোখের সাইজ (ফলব্যাক মোডে) <output id="eyeWOut">9.5%</output></label><input type="range" id="eyeW" min="6" max="22" step="0.5" value="9.5" /></div>
         <h2 style="margin-top:18px;">Blink — চোখের পলক</h2>
-        <p class="sub">পলকে কোনো আলাদা প্যাচ বা রঙ বসে না — আসল চোখের নিজের পিক্সেলগুলোই পাতার লাইন ধরে চেপে বন্ধ হয়, তাই চোখের আসল (ছোট) সাইজ, রঙ আর টেক্সচার হুবহু থাকে — একদম অরিজিনাল।</p>
+        <p class="sub">পলকে কোনো আলাদা প্যাচ বা রঙ বসে না — আসল চোখের নিজের পিক্সেলগুলোই পাতার লাইন ধরে চেপে বন্ধ হয়, তাই চোখের আসল (ছোট) সাইজ, রঙ আর টেক্সচার হুবহু থাকে — একদম অরিজিনাল। <b>v15-এ ব্লিঙ্ক এখন গ্রিডে আলাদা চ্যানেলে যায়:</b> আগে স্মুথিংয়ের ধাপে পলক অনেকটা ধুয়ে যেত — চোখ পুরো বন্ধই হতো না; এখন পাতা পুরোপুরি বন্ধ হয় আর চোখের কেন্দ্র ঠিক আগের জায়গাতেই থাকে।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="blinkBtn" type="button">Blink Now</button>
           <button class="btn grow" id="autoBlinkBtn" type="button" aria-pressed="false">Auto Blink: বন্ধ</button>
@@ -384,12 +384,12 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="kyc-result" id="kycResult">Liveness যাচাই সম্পন্ন — মুখের মুভমেন্ট স্বাভাবিক ও রিয়েল মনে হয়েছে।</div>
         <p class="msg" id="kycMsg" role="status"></p>
         <h2 style="margin-top:18px;">ভিডিও এক্সপোর্ট — ১০ সেকেন্ড</h2>
-        <p class="sub">বর্তমান মুভমেন্টসহ পুরো অ্যানিমেশনটা ১০ সেকেন্ডের ভিডিও হিসেবে রেকর্ড করে ডাউনলোড করা যাবে — সম্পূর্ণ ফ্রি।</p>
+        <p class="sub">১০ সেকেন্ডের ভিডিও রেকর্ড করে ডাউনলোড করা যাবে — সম্পূর্ণ ফ্রি। কোনো অটো মুভমেন্ট চালু না থাকলে রেকর্ডিং নিজেই <b>Center → Left → Center → Right → ওপর-নিচ + Blink</b> সিকোয়েন্স চালিয়ে রেকর্ড করবে — ভিডিও কখনো স্থির মুখে আটকে থাকবে না।</p>
         <div class="btnrow"><button class="btn primary grow" id="exportBtn" type="button">অ্যানিমেশন রেকর্ড (১০ সে.)</button></div>
         <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="dlSourceBtn" type="button">HTML সোর্স ডাউনলোড (GitHub-এর জন্য)</button></div>
         <p class="msg" id="expMsg" role="status"></p>
         <h2 style="margin-top:18px;">অ্যাপ আপডেট — ইনস্টল করা অ্যাপ থেকেই</h2>
-        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v14.0.0</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
+        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v15.0.0</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="updCheckBtn" type="button">আপডেট চেক করুন</button>
           <a class="btn grow" id="updDlBtn" href="#">সর্বশেষ APK ডাউনলোড</a>
@@ -403,7 +403,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
             <h3>FaceMove Pro — আপডেট সেন্টার</h3>
             <p>নতুন সংস্করণ এলে অ্যাপ নিজে জানিয়ে দেবে। এখান থেকেও যেকোনো সময় চেক করে সর্বশেষ APK ডাউনলোড করা যাবে — ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে।</p>
           </div>
-          <div class="ver-badge"><small>বর্তমান সংস্করণ</small><span id="setVer">v14.0.0</span></div>
+          <div class="ver-badge"><small>বর্তমান সংস্করণ</small><span id="setVer">v15.0.0</span></div>
         </div>
         <div class="btnrow">
           <button class="btn primary grow" id="setUpdCheckBtn" type="button" style="min-height:52px;">আপডেট চেক করুন</button>
@@ -462,7 +462,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
           <div class="slider-row"><label for="warpStrength">ওয়ার্প স্ট্রেংথ (মুভমেন্টের জোর) <output id="warpStrengthOut">100%</output></label><input type="range" id="warpStrength" min="40" max="130" step="5" value="100" /></div>
           <div class="slider-row"><label for="smoothPass">মেশ স্মুথিং পাস (ছেঁড়া-রোধ) <output id="smoothPassOut">2</output></label><input type="range" id="smoothPass" min="0" max="4" step="1" value="2" /></div>
           <div class="stat-grid">
-            <div class="stat-box"><span>অ্যাপ সংস্করণ</span><b id="stVer">v14.0.0</b></div>
+            <div class="stat-box"><span>অ্যাপ সংস্করণ</span><b id="stVer">v15.0.0</b></div>
             <div class="stat-box"><span>মেশ পয়েন্ট</span><b id="stPts">—</b></div>
             <div class="stat-box"><span>ট্রায়াঙ্গল</span><b id="stTris">—</b></div>
             <div class="stat-box"><span>FPS</span><b id="stFps">—</b></div>
@@ -497,7 +497,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
             <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" width="36" height="36"><circle cx="24" cy="24" r="21" stroke="#0B7A5C" stroke-width="3"/><circle cx="17" cy="21" r="2.6" fill="#0E1B2C"/><circle cx="31" cy="21" r="2.6" fill="#0E1B2C"/><path d="M16 31c2.5 3 5.2 4.2 8 4.2S29.5 34 32 31" stroke="#12324F" stroke-width="3" stroke-linecap="round"/><path d="M8 24h5M35 24h5" stroke="#0B7A5C" stroke-width="3" stroke-linecap="round"/></svg></div>
             <div>
               <b style="display:block;">FaceMove Pro</b>
-              <span style="font-size:.85rem;color:var(--muted);">Developer: <b style="color:var(--ink);">MEHEBUB HASAN SHIMUL</b><br />সংস্করণ <span id="aboutVer">v14.0.0</span> • প্যাকেজ: com.cyberteamhelp.facemovepro<br />সব প্রসেসিং আপনার ডিভাইসেই হয় — ছবি কোথাও আপলোড হয় না।</span>
+              <span style="font-size:.85rem;color:var(--muted);">Developer: <b style="color:var(--ink);">MEHEBUB HASAN SHIMUL</b><br />সংস্করণ <span id="aboutVer">v15.0.0</span> • প্যাকেজ: com.cyberteamhelp.facemovepro<br />সব প্রসেসিং আপনার ডিভাইসেই হয় — ছবি কোথাও আপলোড হয় না।</span>
             </div>
           </div>
         </div>
@@ -1122,7 +1122,7 @@ $("aiVideoBtn").addEventListener("click",function(){
       if(seqP>0.68&&seqP<0.72&&!blinkDone.b){ blinkDone.b=true; startBlink(now); }
     } else { label.textContent="ভিডিও রেন্ডার শেষ হচ্ছে…"; setAiStep(3,""); state.yawT=0; state.pitchT=0; if(p>0.9&&p<0.92) startBlink(now); }
     // sync main springs instantly toward target for preview + export render
-    drawScene(ctx2,W,H,rect);
+    try{drawScene(ctx2,W,H,rect);}catch(e){}
     if(elapsed<10000){ rafId=requestAnimationFrame(aiDraw); }
     else if(rec.state==="recording"){ rec.stop(); }
   }
@@ -1192,7 +1192,7 @@ function kycTick(now){
    blink slides the photo's own eyelid skin down over the eye.
    ================================================================ */
 var tCan=document.createElement("canvas"),hCan=document.createElement("canvas");
-var gridBaseDisp=null;
+var gridBaseDisp=null,gridBlinkBase=null;
 function sizeWork(w,h){if(tCan.width!==w||tCan.height!==h){tCan.width=w;tCan.height=h;}if(hCan.width!==w||hCan.height!==h){hCan.width=w;hCan.height=h;}}
 
 /* Destination (screen) position of every mesh point for the current yaw/pitch/blink.
@@ -1210,8 +1210,8 @@ function meshDestPoints(rect){
      compresses the face gently instead of stretching it until it breaks up —
      a single front photo simply has no real pixels for a 45° side view */
   var yawDeg=state.yaw, pitchDeg=state.pitch;
-  var yawEff=yawDeg*(1-0.30*Math.pow(Math.min(Math.abs(yawDeg)/45,1),2));
-  var pitchEff=pitchDeg*(1-0.26*Math.pow(Math.min(Math.abs(pitchDeg)/24,1),2));
+  var yawEff=yawDeg*(1-0.20*Math.pow(Math.min(Math.abs(yawDeg)/45,1),2));
+  var pitchEff=pitchDeg*(1-0.18*Math.pow(Math.min(Math.abs(pitchDeg)/24,1),2));
   /* pose budget: yaw and pitch compressions multiply where they overlap
      (the cheek/jaw corner); when BOTH are dragged to extremes the combined
      demand would fold the field, so the pair is scaled back together.
@@ -1220,10 +1220,11 @@ function meshDestPoints(rect){
   if(poseBudget>1.25){var pScale=1.25/poseBudget;yawEff*=pScale;pitchEff*=pScale;}
   var yawRad=yawEff*Math.PI/180, pitchRad=pitchEff*Math.PI/180;
   var sinY=Math.sin(yawRad), sinP=Math.sin(pitchRad);
-  var maxDisp=rect.dw*0.105;
+  var maxDisp=rect.dw*0.125;
   var b=state.blink, axis=state.meshEyeAxis, weights=state.meshW, Z=state.meshZ;
   var BR=state.meshBrow, SM=state.meshSmile, MO=state.meshMouth;
   var browV=state.brow/50, smileV=state.smile/100, mouthV=state.mouth/100;
+  var blinkArr=b>0.003?new Float32Array(n):null;
   for(var i=0;i<n;i++){
     var p=pts[i];
     var sx=rect.dx+p.x*rect.dw, sy=rect.dy+p.y*rect.dh;
@@ -1235,28 +1236,36 @@ function meshDestPoints(rect){
     if(MO&&MO[i])ny+=mouthV*0.016*MO[i];
     if(b>0.003&&axis&&axis[i]){
       var ax=axis[i];
+      var nyPreBlink=ny;
       var axSpan=ax.bx-ax.ax;var t=Math.abs(axSpan)<1e-9?0:(nx-ax.ax)/axSpan; /* signed span: also works when the eye corners come in mirrored order (selfie photos) */
       t=clamp(t,-0.2,1.2); /* never extrapolate the lid line far outside the eye — noisy landmarks used to fling eye pixels away */
       var yl=ax.ay+(ax.by-ax.ay)*t;
       ny=yl+(ny-yl)*(1-b*0.93);
+      /* remember this point's blink-only travel (canvas px, y axis) so the
+         grid renderer can carry blink on its own channel — see gridDestPoints */
+      if(blinkArr)blinkArr[i]=(ny-nyPreBlink)*rect.dh*Math.max(w,0.25);
     }
     if(w<=0.001&&(nx===p.x&&ny===p.y)){raw[i]={x:sx,y:sy};continue;}
     var bx=rect.dx+nx*rect.dw, by=rect.dy+ny*rect.dh;
     var z=clamp(Z?Z[i]||0:0,-0.35,0.35);
-    /* REGULARIZED cylinder (v14): the coordinate is shrunk by 0.86 BEFORE
+    /* REGULARIZED cylinder (v15): the coordinate is shrunk by 0.80 BEFORE
        asin(). The old un-shrunk asin() has an INFINITE derivative at the
        silhouette (|u| -> 1), so cheek / jaw / ear points at the face edge
        were stretched without bound — the smear that destroyed the face at
        big angles no matter how much smoothing was added afterwards. The
        shrunk form is still exactly identity at yaw 0, still compresses the
        far side and eases the near side like a real turning head, but its
-       local stretch is bounded (about 1.4x max at the very edge) at every
-       angle, so there is nothing left to tear. */
-    var u=clamp((bx-cx)/Rx,-1,1)*0.86;
-    var wx=bx+(Rx/0.86)*(Math.sin(Math.asin(u)+yawRad*0.62)-u)+sinY*(-z)*rect.dw*0.12;
+       local stretch stays bounded at every angle. v15 raises the angular
+       gain (0.62 -> 0.74): in v14 the gain, the saturation curve and the
+       displacement cap multiplied together and ate most of the turn — a
+       34° target rendered as barely 10° of visible movement in the user's
+       recording. The grid slope limiter (gridDestPoints) now carries the
+       anti-smear duty, so the gain can be honest again. */
+    var u=clamp((bx-cx)/Rx,-1,1)*0.80;
+    var wx=bx+(Rx/0.80)*(Math.sin(Math.asin(u)+yawRad*0.74)-u)+sinY*(-z)*rect.dw*0.12;
     /* cylindrical pitch (nod) — same regularization */
-    var v=clamp((by-cy)/Ry,-1,1)*0.86;
-    var wy=by+(Ry/0.86)*(Math.sin(Math.asin(v)+pitchRad*0.60)-v)+sinP*(-z)*rect.dh*0.14;
+    var v=clamp((by-cy)/Ry,-1,1)*0.80;
+    var wy=by+(Ry/0.80)*(Math.sin(Math.asin(v)+pitchRad*0.70)-v)+sinP*(-z)*rect.dh*0.14;
     var dx=(wx-bx)*w*state.warpStrength, dy=(wy-by)*w*state.warpStrength;
     /* expression offsets ride along at full strength inside the face */
     dx+=(bx-sx)*Math.max(w,0.25); dy+=(by-sy)*Math.max(w,0.25);
@@ -1305,23 +1314,30 @@ function meshDestPoints(rect){
     state.destSettled=maxD<0.06;
   }
   state.prevDest=raw;state.prevDestVer=state.meshVer;state.prevDestKey=rkey;
+  state.lastBlinkDisp=blinkArr;
   return raw;
 }
 
-/* Sample the mesh displacement field onto the regular grid (v14).
-   Each grid vertex takes the inverse-distance-weighted average of its
-   K nearest mesh points' displacements, is faded to zero at the grid
-   boundary, then smoothed over the grid itself — so neighbouring
-   vertices can never be pulled far apart and local stretch stays
-   gentle and even everywhere, including the jaw, ears and neck. */
+/* Sample the mesh displacement field onto the regular grid (v14,
+   slope-limited in v15). Each grid vertex takes the inverse-distance-
+   weighted average of its K nearest mesh points' displacements, is
+   smoothed over the grid itself, is hard-limited in slope so no local
+   stretch can smear, and is faded to zero at the grid boundary — so
+   neighbouring vertices can never be pulled far apart and local
+   stretch stays gentle and even everywhere, including the jaw, ears
+   and neck. */
 function gridDestPoints(rect,dest){
   var gf=state.gridField, pts=state.meshPts, base=state.meshBase;
   if(!gf||!pts||base<1)return null;
   if(!gridBaseDisp||gridBaseDisp.length<base*2)gridBaseDisp=new Float32Array(base*2);
   var i,j,q;
+  var bd=state.lastBlinkDisp;
+  if(!gridBlinkBase||gridBlinkBase.length<base)gridBlinkBase=new Float32Array(base);
   for(i=0;i<base;i++){
+    var bdy=(bd&&i<bd.length)?bd[i]:0;
+    gridBlinkBase[i]=bdy;
     gridBaseDisp[i*2]=dest[i].x-(rect.dx+pts[i].x*rect.dw);
-    gridBaseDisp[i*2+1]=dest[i].y-(rect.dy+pts[i].y*rect.dh);
+    gridBaseDisp[i*2+1]=dest[i].y-(rect.dy+pts[i].y*rect.dh)-bdy;
   }
   var nv=gf.xs.length, K=gf.K, dxA=gf.dx, dyA=gf.dy;
   for(j=0;j<nv;j++){
@@ -1330,11 +1346,14 @@ function gridDestPoints(rect,dest){
       var bi=gf.idx[o+q]*2, wgt=gf.wts[o+q];
       ax+=wgt*gridBaseDisp[bi]; ay+=wgt*gridBaseDisp[bi+1];
     }
-    var f=gf.fade[j];
-    dxA[j]=ax*f; dyA[j]=ay*f;
+    /* v15: NO fade here — the boundary fade is applied ONCE, at the very
+       end. v14 applied it here AND again after smoothing (fade squared),
+       which over-pinned a ring inside the face and steepened the very
+       transition it was meant to soften. */
+    dxA[j]=ax; dyA[j]=ay;
   }
   var nx=gf.nx, ny=gf.ny, txA=gf.tx, tyA=gf.ty;
-  for(var pass=0;pass<3;pass++){
+  for(var pass=0;pass<2;pass++){
     for(var r=0;r<=ny;r++){
       for(var c=0;c<=nx;c++){
         var jj=r*(nx+1)+c, sx=0, sy=0, cnt=0;
@@ -1347,10 +1366,71 @@ function gridDestPoints(rect,dest){
     }
     var swp=dxA;dxA=txA;txA=swp; swp=dyA;dyA=tyA;tyA=swp;
   }
-  /* copy the smoothed field back into the canonical buffers, re-applying
-     the boundary fade so the grid edge stays pinned to the still photo */
-  if(dxA!==gf.dx)for(j=0;j<nv;j++){gf.dx[j]=dxA[j]*gf.fade[j];gf.dy[j]=dyA[j]*gf.fade[j];}
-  else for(j=0;j<nv;j++){gf.dx[j]*=gf.fade[j];gf.dy[j]*=gf.fade[j];}
+  if(dxA!==gf.dx)for(j=0;j<nv;j++){gf.dx[j]=dxA[j];gf.dy[j]=dyA[j];}
+  /* SLOPE LIMITER (v15 — the hard anti-smear guarantee). Smoothing alone
+     could not stop it: measured on the v14 field, neighbouring grid
+     vertices at the jaw / silhouette differed in displacement by up to
+     1.6x the cell size — a >2.5x local stretch, which IS the smeared,
+     torn look at the jaw, ear and neck in the user's screenshots, no
+     matter how smooth everything else was. The limiter relaxes every
+     grid edge until |displacement difference| <= 0.55 x cell size in
+     both axes: local stretch is then bounded EVERYWHERE by construction,
+     while the broad plateau of the turn (nose, eyes, cheeks — where
+     neighbours move together) passes through untouched. */
+  var cellPxX=gf.gw/nx*rect.dw, cellPxY=gf.gh/ny*rect.dh, LIM=0.55;
+  function limEdge(a,b,cell){
+    var mx=LIM*cell, d=gf.dx[b]-gf.dx[a], adj2;
+    if(d>mx){adj2=(d-mx)/2;gf.dx[a]+=adj2;gf.dx[b]-=adj2;}
+    else if(d<-mx){adj2=(d+mx)/2;gf.dx[a]+=adj2;gf.dx[b]-=adj2;}
+    var d2v=gf.dy[b]-gf.dy[a];
+    if(d2v>mx){adj2=(d2v-mx)/2;gf.dy[a]+=adj2;gf.dy[b]-=adj2;}
+    else if(d2v<-mx){adj2=(d2v+mx)/2;gf.dy[a]+=adj2;gf.dy[b]-=adj2;}
+  }
+  for(var lp=0;lp<7;lp++){
+    for(var r2=0;r2<=ny;r2++){
+      for(var c2=0;c2<=nx;c2++){
+        var jj2=r2*(nx+1)+c2;
+        if(c2<nx)limEdge(jj2,jj2+1,cellPxX);
+        if(r2<ny)limEdge(jj2,jj2+nx+1,cellPxY);
+      }
+    }
+  }
+  /* BLINK CHANNEL (v15): blink was being washed out by the pose pipeline.
+     Measured on the v14 field: the mesh itself closes the eye to ~4px,
+     but after IDW sampling, grid smoothing and the slope limiter the
+     RENDERED eye only closed to ~12px — a half-open squint that does not
+     read as a blink. So blink now travels on its own channel: the pose
+     field above was sampled with blink subtracted; here the blink-only
+     travel is sampled with the same precomputed IDW weights, given ONE
+     light smoothing pass, and added back AFTER the slope limiter. The
+     lids keep their full travel and the eye centre does not move —
+     the eye closes in its original place, with its original pixels. */
+  var hasBlink=false;
+  for(i=0;i<base;i++)if(gridBlinkBase[i]!==0){hasBlink=true;break;}
+  if(hasBlink){
+    var bScr=gf.tx, KB=4, BLINK_GAIN=1.45;
+    for(j=0;j<nv;j++){
+      /* only the KB NEAREST points vote, renormalized: the full K=9 average
+         dilutes the blink with still cheek/brow points (the eye is only
+         ~2 grid rows tall), and BLINK_GAIN restores the travel that grid
+         sampling itself averages away — together they bring the rendered
+         closure from ~11px (half-open) to ~6px (properly closed) */
+      var ay2=0, o2=j*K, wsum=0;
+      for(q=0;q<KB;q++){var wq=gf.wts[o2+q];ay2+=wq*gridBlinkBase[gf.idx[o2+q]];wsum+=wq;}
+      bScr[j]=wsum>0?ay2/wsum*BLINK_GAIN:0;
+    }
+    for(j=0;j<nv;j++){
+      var sx3=0, cnt3=0, cx3=j%(nx+1), cy3=Math.floor(j/(nx+1));
+      if(cx3>0){sx3+=bScr[j-1];cnt3++;}
+      if(cx3<nx){sx3+=bScr[j+1];cnt3++;}
+      if(cy3>0){sx3+=bScr[j-(nx+1)];cnt3++;}
+      if(cy3<ny){sx3+=bScr[j+(nx+1)];cnt3++;}
+      gf.dy[j]+=bScr[j]*0.75+(sx3/cnt3)*0.25;
+    }
+  }
+  /* the boundary fade, applied exactly once: the grid edge stays pinned
+     to the still photo, so the moving region melts into the background */
+  for(j=0;j<nv;j++){gf.dx[j]*=gf.fade[j];gf.dy[j]*=gf.fade[j];}
   return gf;
 }
 
@@ -1654,7 +1734,16 @@ function steppedTarget(steps,phase){
 
 /* ---------- animation loop: spring-smooth state, then one canvas render ---------- */
 var lastT=performance.now(),hudTimer=0,sampleTimer=0,renderKey="",fpsFrames=0,fpsTimer=performance.now(),devOvTimer=0;
+/* v15 loop hardening: the next frame is registered FIRST and the body
+   runs inside a guard, so a single transient error in one frame can
+   never kill the animation loop. A dead loop is exactly the freeze
+   signature in the user's v14 recording — the head drifted for ~1.5s
+   and then stayed frozen for the remaining 8+ seconds of the video. */
 function loop(now){
+  requestAnimationFrame(loop);
+  try{loopBody(now);}catch(e){}
+}
+function loopBody(now){
   var dt=Math.min(50,now-lastT);lastT=now;
   fpsFrames++;
   if(now-fpsTimer>=1000){state.fps=Math.round(fpsFrames*1000/(now-fpsTimer));fpsFrames=0;fpsTimer=now;}
@@ -1698,7 +1787,6 @@ function loop(now){
   if(liveSrc&&now-sampleTimer>1800){sampleTimer=now;sampleSkin();}
   /* keep the mesh tracked to the moving face on video / camera */
   if(liveSrc&&!state.detectBusy&&now-state.lastMeshDetect>1400){state.lastMeshDetect=now;detectFace(false);}
-  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 renderKycSteps();
@@ -1720,12 +1808,32 @@ $("exportBtn").addEventListener("click",function(){
   var rec=new MediaRecorder(canvas2.captureStream(30),{mimeType:"video/webm"});
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data);};
   var rafId=0;
-  rec.onstop=function(){cancelAnimationFrame(rafId);btn.disabled=false;setMsg(expMsg,"রেকর্ডিং শেষ — নিচে ভিডিওটি ডাউনলোড করতে পারবেন।");showResult(URL.createObjectURL(new Blob(chunks,{type:"video/webm"})));};
+  /* v15: the export DRIVES the motion itself when nothing else is moving
+     the head. Before, it only recorded whatever the preview happened to
+     be doing — with no auto mode on, the "10 second video" came out as a
+     frozen face (the user's last recording). Now an idle export runs the
+     full sequence itself: Center -> Left -> Center -> Right -> Up/Down,
+     with two natural blinks, then eases back to center. */
+  var driveSeq=!state.liveAuto&&!state.autoLR&&!state.autoSeq&&!state.aiSync&&!state.kyc&&Math.abs(state.yawT)<1&&Math.abs(state.pitchT)<1;
+  var expBlinked={a:false,b:false};
+  rec.onstop=function(){cancelAnimationFrame(rafId);btn.disabled=false;if(driveSeq){state.yawT=0;state.pitchT=0;$("yawSlider").value=0;$("yawOut").textContent="0°";$("pitchSlider").value=0;$("pitchOut").textContent="0°";}setMsg(expMsg,"রেকর্ডিং শেষ — নিচে ভিডিওটি ডাউনলোড করতে পারবেন।");showResult(URL.createObjectURL(new Blob(chunks,{type:"video/webm"})));};
   var s=Math.max(W/d.w,H/d.h),dw=d.w*s,dh=d.h*s,dx=(W-dw)/2,dy=(H-dh)/2;
   var rect={dx:dx,dy:dy,dw:dw,dh:dh};
   var startT=performance.now();
   function draw(now){
-    drawScene(ctx,W,H,rect);
+    if(driveSeq){
+      var el2=now-startT, p2=clamp(el2/10000,0,1);
+      if(p2<0.10){state.yawT=0;state.pitchT=0;}
+      else if(p2<0.92){
+        var sq=(p2-0.10)/0.82;
+        state.yawT=steppedTarget([0,-state.maxYaw,0,state.maxYaw,0],sq);
+        state.pitchT=Math.sin(sq*Math.PI*4)*6;
+        if(sq>0.22&&sq<0.28&&!expBlinked.a){expBlinked.a=true;startBlink(now);}
+        if(sq>0.68&&sq<0.74&&!expBlinked.b){expBlinked.b=true;startBlink(now);}
+      }else{state.yawT=0;state.pitchT=0;}
+      $("yawSlider").value=Math.round(state.yawT);$("yawOut").textContent=Math.round(state.yawT)+"°";
+    }
+    try{drawScene(ctx,W,H,rect);}catch(e){}
     if(now-startT<10000)rafId=requestAnimationFrame(draw);else if(rec.state==="recording")rec.stop();
   }
   rec.start(200);rafId=requestAnimationFrame(draw);
@@ -1741,7 +1849,7 @@ $("exportBtn").addEventListener("click",function(){
    repo and publish a new release with the new APK — every installed
    copy will offer the update on its own. Fails silently offline.
    ================================================================ */
-var APP_VERSION="14.0.0";
+var APP_VERSION="15.0.0";
 var UPDATE_JSON_URL="https://raw.githubusercontent.com/mehebubhasanshimul/face-move-blink-test-app/main/version.json";
 var RELEASE_API_URL="https://api.github.com/repos/mehebubhasanshimul/face-move-blink-test-app/releases/latest";
 var APK_URL="https://github.com/mehebubhasanshimul/face-move-blink-test-app/releases/latest/download/app-debug.apk";

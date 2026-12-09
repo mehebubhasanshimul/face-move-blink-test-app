@@ -8,8 +8,8 @@ android {
         applicationId = "com.cyberteamhelp.facemovepro"
         minSdk = 24
         targetSdk = 34
-        versionCode = 14
-        versionName = "14.0"
+        versionCode = 15
+        versionName = "15.0"
     }
 
     buildTypes {
