@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/face_detection.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#E9EEF2; --panel:#FFFFFF; --panel-2:#F1F5F8; --ink:#0E1B2C; --muted:#5A6B7E;
@@ -51,8 +51,8 @@ svg.ic{width:20px;height:20px;flex:none}
 .frame img,.frame video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
 .face-guide{position:absolute;border:2px dashed var(--guide);border-radius:50%;pointer-events:none;box-shadow:0 0 0 999px rgba(3,10,18,.16)}
 .guide-label{position:absolute;transform:translate(-50%,10px);background:rgba(4,12,20,.82);color:#D9FBEF;border:1px solid rgba(255,255,255,.22);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
-.eye-marker{position:absolute;width:clamp(24px,8.5%,38px);aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;background:rgba(11,122,92,.35);box-shadow:0 0 0 2px var(--guide),0 4px 12px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:8;display:grid;place-items:center}
-.eye-marker::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.eye-marker{position:absolute;width:clamp(18px,6%,28px);aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;background:rgba(11,122,92,.35);box-shadow:0 0 0 2px var(--guide),0 4px 12px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:8;display:grid;place-items:center}
+.eye-marker::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 .eye-marker:active{cursor:grabbing;background:rgba(11,122,92,.6)}
 .eye-marker span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:800;color:#fff;background:rgba(4,12,20,.8);padding:1px 6px;border-radius:99px;white-space:nowrap}
 .detect-pill{position:absolute;top:10px;left:10px;z-index:9;background:rgba(4,12,20,.82);color:#EAF6F1;border:1px solid rgba(255,255,255,.2);font-size:.78rem;font-weight:700;padding:6px 11px;border-radius:999px;max-width:calc(100% - 86px)}
@@ -197,7 +197,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
         <h2>হেড মুভমেন্ট — মাথা ও ঘাড় নড়বে</h2>
-        <p class="sub">ছবি নিজে একটুও ঘুরবে না, ব্যাকগ্রাউন্ড পুরো স্থির থাকবে — শুধু মাথা ও ঘাড়ের আকৃতি বদলে স্মুথভাবে ডানে-বামে ও ওপরে-নিচে নড়বে, কোনো ঝাঁকুনি ছাড়া।</p>
+        <p class="sub">ছবি নিজে একটুও ঘুরবে না, ব্যাকগ্রাউন্ডে হাতই পড়বে না — Face Mesh-এর ৪৬৮ পয়েন্টে মুখের আসল পিক্সেলগুলোই ত্রিমাত্রিকভাবে বাঁক নিয়ে স্মুথভাবে ডানে-বামে ও ওপরে-নিচে নড়বে। স্প্রিং-স্মুথ গতি, কোনো ঝাঁকুনি ছাড়া।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
@@ -216,7 +216,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
 
       <section class="panel" data-panel="eyes" aria-label="চোখ ও ফেস ফ্রেম">
         <h2>চোখ ও ফেস ফ্রেম — ঠিক জায়গায় বসান</h2>
-        <p class="sub"><b>অটো ফেস</b> বোতাম চাপলেই মুখ ও দুই চোখ নিজে নিজে খুঁজে বসে যাবে — প্রিভিউতে কোনো দাগ বা সার্কেল দেখা যাবে না। মিল না হলে নিচে <b>গাইড ও মার্কার চালু</b> করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে আবার বন্ধ করে দিন।</p>
+        <p class="sub"><b>অটো ফেস</b> চাপলেই Face Mesh মুখের ৪৬৮টি পয়েন্ট ধরে আসল চোখ-নাক-মুখের জায়গা ম্যাপ করে ফেলবে — প্রিভিউতে কোনো দাগ বা সার্কেল দেখা যাবে না। অটো ডিটেকশন না মিললে নিচে <b>গাইড ও মার্কার চালু</b> করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে আবার বন্ধ করে দিন (ফলব্যাক মোড)।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="detectBtn2" type="button">অটো ফেস ডিটেক্ট করুন</button>
           <button class="btn grow" id="guideBtn" type="button" aria-pressed="false">গাইড ও মার্কার: বন্ধ</button>
@@ -227,9 +227,9 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="slider-row"><label for="faceY">ফ্রেমের অবস্থান (ওপর ↔ নিচ) <output id="faceYOut">46%</output></label><input type="range" id="faceY" min="24" max="62" step="1" value="46" /></div>
         <div class="slider-row"><label for="eyeY">দুই চোখের উচ্চতা <output id="eyeYOut">45%</output></label><input type="range" id="eyeY" min="20" max="70" step="0.5" value="45" /></div>
         <div class="slider-row"><label for="eyeGap">দুই চোখের দূরত্ব <output id="eyeGapOut">10.5%</output></label><input type="range" id="eyeGap" min="5" max="20" step="0.5" value="10.5" /></div>
-        <div class="slider-row"><label for="eyeW">চোখের প্রস্থ <output id="eyeWOut">12%</output></label><input type="range" id="eyeW" min="6" max="22" step="0.5" value="12" /></div>
+        <div class="slider-row"><label for="eyeW">চোখের সাইজ (ফলব্যাক মোডে) <output id="eyeWOut">9.5%</output></label><input type="range" id="eyeW" min="6" max="22" step="0.5" value="9.5" /></div>
         <h2 style="margin-top:18px;">Blink — চোখের পলক</h2>
-        <p class="sub">পলকের সময় চোখের ওপর ছবির নিজের আসল ত্বকই নেমে আসে — একরঙা কোনো প্যাচ নয়, তাই টেক্সচার, ছায়া আর ল্যাশ-লাইনসহ পলকটা একদম অরিজিনাল দেখায়।</p>
+        <p class="sub">পলকে কোনো আলাদা প্যাচ বা রঙ বসে না — আসল চোখের নিজের পিক্সেলগুলোই পাতার লাইন ধরে চেপে বন্ধ হয়, তাই চোখের আসল (ছোট) সাইজ, রঙ আর টেক্সচার হুবহু থাকে — একদম অরিজিনাল।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="blinkBtn" type="button">Blink Now</button>
           <button class="btn grow" id="autoBlinkBtn" type="button" aria-pressed="false">Auto Blink: বন্ধ</button>
@@ -306,7 +306,8 @@ var state={yaw:0,yawT:0,yawV:0,pitch:0,pitchT:0,pitchV:0,blink:0,blinking:false,
 aiSync:false,aiStart:0,lastPhase:0,liveAuto:false,liveAutoStart:0,autoLR:false,autoLRStart:0,autoSeq:false,autoSeqStart:0,autoPeriod:5200,
 maxYaw:38,speed:6,blinkDur:220,realism:0.7,
 faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
-eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:12,
+eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:9.5,
+meshLm:null,meshPts:null,meshTris:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshVer:0,lastMeshDetect:0,detectRetries:0,
 skinL:null,skinR:null,
 source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false};
 
@@ -401,53 +402,145 @@ function sampleSkin(){
   if(sL)state.skinL=sL; if(sR)state.skinR=sR;
 }
 
-/* ---------- auto face detection (MediaPipe, runs fully on-device) ---------- */
+/* ================================================================
+   FACE MESH (MediaPipe, runs fully on-device) — 468 landmarks.
+   The warp moves the photo's OWN pixels on this mesh: background
+   is never touched, and blink squashes the real eye pixels shut.
+   ================================================================ */
+var EYE_L=[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7];
+var EYE_R=[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382];
+var OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+
+/* Bowyer–Watson Delaunay triangulation: pts [{x,y}] -> [[i,j,k],...] (unit-tested) */
+function triangulate(pts){
+  var n=pts.length,i,j;
+  var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  for(i=0;i<n;i++){var p=pts[i];if(p.x<minX)minX=p.x;if(p.y<minY)minY=p.y;if(p.x>maxX)maxX=p.x;if(p.y>maxY)maxY=p.y;}
+  var d=Math.max(maxX-minX,maxY-minY)*20+1,mx=(minX+maxX)/2,my=(minY+maxY)/2;
+  var all=pts.slice();
+  all.push({x:mx-d,y:my-d},{x:mx+d,y:my-d},{x:mx,y:my+2*d});
+  var tris=[[n,n+1,n+2]];
+  function circum(ax,ay,bx,by,cx,cy){
+    var b2x=bx-ax,b2y=by-ay,c2x=cx-ax,c2y=cy-ay;
+    var det=2*(b2x*c2y-b2y*c2x);
+    if(Math.abs(det)<1e-12)return null;
+    var bq=b2x*b2x+b2y*b2y,cq=c2x*c2x+c2y*c2y;
+    var ox=ax+(c2y*bq-b2y*cq)/det,oy=ay+(b2x*cq-c2x*bq)/det;
+    var dx=ax-ox,dy=ay-oy;
+    return {x:ox,y:oy,r2:dx*dx+dy*dy};
+  }
+  for(i=0;i<n;i++){
+    var pt=pts[i],bad=[];
+    for(j=0;j<tris.length;j++){
+      var t=tris[j];
+      var c=circum(all[t[0]].x,all[t[0]].y,all[t[1]].x,all[t[1]].y,all[t[2]].x,all[t[2]].y);
+      if(c){var ddx=pt.x-c.x,ddy=pt.y-c.y;if(ddx*ddx+ddy*ddy<c.r2-1e-9)bad.push(j);}
+    }
+    var edgeCount={};
+    function addEdge(a,b){var key=a<b?a+"_"+b:b+"_"+a;if(edgeCount[key])edgeCount[key].n++;else edgeCount[key]={a:a,b:b,n:1};}
+    for(j=0;j<bad.length;j++){var bt=tris[bad[j]];addEdge(bt[0],bt[1]);addEdge(bt[1],bt[2]);addEdge(bt[2],bt[0]);}
+    var kept=[];
+    for(j=0;j<tris.length;j++)if(bad.indexOf(j)<0)kept.push(tris[j]);
+    tris=kept;
+    for(var key in edgeCount){var e=edgeCount[key];if(e.n===1)tris.push([e.a,e.b,i]);}
+  }
+  var out=[];
+  for(i=0;i<tris.length;i++){var t2=tris[i];if(t2[0]<n&&t2[1]<n&&t2[2]<n)out.push(t2);}
+  return out;
+}
+/* affine coefficients mapping s0,s1,s2 -> d0,d1,d2, in canvas setTransform order (unit-tested) */
+function affineFor(s0,s1,s2,d0,d1,d2){
+  var ax=s1.x-s0.x,ay=s1.y-s0.y,bx=s2.x-s0.x,by=s2.y-s0.y;
+  var det=ax*by-ay*bx;
+  if(Math.abs(det)<1e-9)return null;
+  var dx1=d1.x-d0.x,dy1=d1.y-d0.y,dx2=d2.x-d0.x,dy2=d2.y-d0.y;
+  var a=(dx1*by-dx2*ay)/det,c=(dx2*ax-dx1*bx)/det;
+  var b=(dy1*by-dy2*ay)/det,dd=(dy2*ax-dy1*bx)/det;
+  return [a,b,c,dd,d0.x-(a*s0.x+c*s0.y),d0.y-(b*s0.x+dd*s0.y)];
+}
+/* rotate one 3D point (offsets from face centre) and project with mild perspective (unit-tested) */
+function rotPointPx(X,Y,Z,cx,cy,cosY,sinY,cosP,sinP,f){
+  var x1=X*cosY-Z*sinY,z1=X*sinY+Z*cosY;
+  var y2=Y*cosP-z1*sinP,z2=Y*sinP+z1*cosP;
+  var s=f/(f+z2);
+  return {x:cx+x1*s,y:cy+y2*s};
+}
+
 var detector=null;
 function setPill(text,cls){detectPill.textContent=text;detectPill.className="detect-pill"+(cls?" "+cls:"");}
 function ensureDetector(){
   if(detector)return true;
-  if(typeof window.FaceDetection==="undefined"){return false;}
+  if(typeof window.FaceMesh==="undefined"){return false;}
   try{
-    detector=new window.FaceDetection({locateFile:function(f){return "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/"+f;}});
-    detector.setOptions({model:"short",minDetectionConfidence:0.5});
-    detector.onResults(onDetectResults);
+    detector=new window.FaceMesh({locateFile:function(f){return "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/"+f;}});
+    detector.setOptions({maxNumFaces:1,refineLandmarks:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+    detector.onResults(onMeshResults);
     return true;
   }catch(e){return false;}
 }
-function onDetectResults(res){
+/* build the warp mesh: 468 landmarks + a fixed anchor ring + fixed border points */
+function buildMesh(lm){
+  var pts=[],i;
+  for(i=0;i<lm.length;i++)pts.push({x:lm[i].x,y:lm[i].y});
+  var cx=0,cy=0;
+  for(i=0;i<OVAL.length;i++){cx+=lm[OVAL[i]].x;cy+=lm[OVAL[i]].y;}
+  cx/=OVAL.length;cy/=OVAL.length;
+  for(i=0;i<OVAL.length;i+=2){
+    var q=lm[OVAL[i]];
+    pts.push({x:clamp(cx+(q.x-cx)*1.45,0.004,0.996),y:clamp(cy+(q.y-cy)*1.38,0.004,0.996),fixed:true});
+  }
+  var b=[[0.004,0.004],[0.5,0.004],[0.996,0.004],[0.996,0.5],[0.996,0.996],[0.5,0.996],[0.004,0.996],[0.004,0.5]];
+  for(i=0;i<b.length;i++)pts.push({x:b[i][0],y:b[i][1],fixed:true});
+  var axis={};
+  function setAxis(idxs,a,bb){for(var j=0;j<idxs.length;j++)axis[idxs[j]]={ax:lm[a].x,ay:lm[a].y,bx:lm[bb].x,by:lm[bb].y};}
+  setAxis(EYE_L,33,133);setAxis(EYE_R,362,263);
+  state.meshPts=pts;
+  state.meshTris=triangulate(pts);
+  state.meshEyeAxis=axis;
+  state.meshCx=cx;state.meshCy=cy;
+  state.meshVer++;
+}
+/* keep the fallback sliders/markers in sync with the detected face */
+function deriveFromLandmarks(lm){
+  function avgEye(idxs){var x=0,y=0,i;for(i=0;i<idxs.length;i++){x+=lm[idxs[i]].x;y+=lm[idxs[i]].y;}return {x:x/idxs.length*100,y:y/idxs.length*100};}
+  var eL=avgEye(EYE_L),eR=avgEye(EYE_R);
+  if(eL.x>eR.x){var tmp=eL;eL=eR;eR=tmp;}
+  state.eyeL=eL;state.eyeR=eR;
+  var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9,i;
+  for(i=0;i<OVAL.length;i++){var q=lm[OVAL[i]];if(q.x<minX)minX=q.x;if(q.y<minY)minY=q.y;if(q.x>maxX)maxX=q.x;if(q.y>maxY)maxY=q.y;}
+  state.faceCx=clamp((minX+maxX)/2*100,20,80);
+  state.faceCy=clamp((minY+maxY)/2*100,18,70);
+  state.faceW=clamp((maxX-minX)*100*1.06,34,94);
+  state.faceH=clamp((maxY-minY)*100*1.04,36,96);
+  var dist=Math.abs(state.eyeR.x-state.eyeL.x);
+  state.eyeW=clamp(dist*0.42,6,16);
+}
+function onMeshResults(res){
   state.detectBusy=false;
-  var det=res&&res.detections&&res.detections[0];
-  if(!det||!det.landmarks||det.landmarks.length<2){
+  var lm=res&&res.multiFaceLandmarks&&res.multiFaceLandmarks[0];
+  if(!lm||lm.length<100){
     setPill("ফেস পাওয়া যায়নি — মার্কার টেনে চোখ বসান","warn");
     setMsg(srcMsg,"অটো ডিটেকশনে মুখ পাওয়া যায়নি। ছবিটা সামনের দিকে তাকানো ও পরিষ্কার হলে ভালো হয় — নইলে চোখ ও ব্লিঙ্ক ট্যাবে গাইড চালু করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে দিন।",true);
     return;
   }
-  var eyes=det.landmarks.slice(0,2).map(function(p){return {x:p.x*100,y:p.y*100};}).sort(function(a,b){return a.x-b.x;});
-  state.eyeL=eyes[0];state.eyeR=eyes[1];
-  var bb=det.boundingBox;
-  if(bb){
-    state.faceCx=clamp(bb.xCenter*100,20,80);
-    state.faceCy=clamp(bb.yCenter*100,18,70);
-    state.faceW=clamp(bb.width*100*1.12,34,94);
-    state.faceH=clamp(bb.height*100*1.10,36,96);
-  }else{
-    state.faceCx=(state.eyeL.x+state.eyeR.x)/2;state.faceCy=(state.eyeL.y+state.eyeR.y)/2+9;
-  }
-  var dist=Math.abs(state.eyeR.x-state.eyeL.x);
-  state.eyeW=clamp(dist*0.55,6,22);
+  state.meshLm=lm;
+  state.lastMeshDetect=performance.now();
+  buildMesh(lm);
+  deriveFromLandmarks(lm);
   layoutFace();syncEyeSliders();sampleSkin();
-  setPill("ফেস পাওয়া গেছে — চোখ ঠিক জায়গায় বসানো হয়েছে","ok");
-  setMsg(srcMsg,"অটো ডিটেকশন সফল: মুখের ফ্রেম ও দুই চোখের অবস্থান ঠিক করে দেওয়া হয়েছে। দরকার হলে চোখ ও ব্লিঙ্ক ট্যাবে গাইড চালু করে মার্কার টেনে আরেকটু মিলিয়ে নিন।");
+  setPill("Face Mesh রেডি — মুখের ৪৬৮ পয়েন্ট ম্যাপ হয়েছে","ok");
+  setMsg(srcMsg,"অটো ডিটেকশন সফল: মুখের আসল পিক্সেলই এখন মেশ ধরে নড়বে — ব্যাকগ্রাউন্ড স্থির থাকবে, ব্লিঙ্ক হবে আসল চোখ দিয়েই।");
 }
 function detectFace(manual){
   var el=activeMediaEl();
   if(state.detectBusy)return;
   if(!ensureDetector()){
-    setPill("অটো ডিটেকশন লোড হয়নি — মার্কার ব্যবহার করুন","warn");
-    if(manual)setMsg(srcMsg,"অটো ডিটেকশন লোড হয়নি (প্রথমবার ইন্টারনেট লাগতে পারে)। চিন্তা নেই — চোখ ও ব্লিঙ্ক ট্যাবে গাইড চালু করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসালেই ব্লিঙ্ক ঠিক জায়গায় হবে।",true);
+    setPill("অটো ডিটেকশন লোড হচ্ছে…","warn");
+    if(manual)setMsg(srcMsg,"অটো ডিটেকশন এখনো লোড হয়নি (প্রথমবার ইন্টারনেট লাগতে পারে)। একটু অপেক্ষা করে আবার অটো ফেস চাপুন — অথবা চোখ ও ব্লিঙ্ক ট্যাবে গাইড চালু করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে দিন।",true);
+    else if(state.detectRetries<4){state.detectRetries++;setTimeout(function(){if(!state.meshLm)detectFace(false);},1600);}
     return;
   }
-  state.detectBusy=true;setPill("ফেস খোঁজা হচ্ছে…","");
+  state.detectBusy=true;setPill("ফেস মেশ খোঁজা হচ্ছে…","");
   try{
     var p=detector.send({image:el});
     if(p&&p.catch)p.catch(function(){state.detectBusy=false;setPill("ডিটেকশন ব্যর্থ — মার্কার টেনে বসান","warn");});
@@ -478,6 +571,7 @@ dragMarker(markR,state.eyeR);
 /* ---------- sources ---------- */
 function showSource(kind,label){
   state.source=kind;
+  if(state.meshLm){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshVer++;}
   hudMode.textContent="সোর্স: "+label;
 }
 function setImageSrc(url){bgImg.src=url;}
@@ -485,6 +579,7 @@ function setVideoSrc(url){bgVid.srcObject=null;bgVid.src=url;bgVid.play().catch(
 function setVideoStream(stream){bgVid.removeAttribute("src");bgVid.srcObject=stream;bgVid.play().catch(function(){});}
 function onMediaReady(autoDetect){
   fitStageToMedia();
+  state.detectRetries=0;
   setTimeout(function(){layoutFrame();sampleSkin();if(autoDetect)detectFace(false);},60);
 }
 bgImg.addEventListener("load",function(){if(state.source==="sample"||state.source==="image")onMediaReady(true);});
@@ -611,15 +706,96 @@ function kycTick(now){
 }
 
 /* ================================================================
-   RENDERER — canvas warp.
-   The photo itself NEVER rotates or moves. Only the head region is
-   re-shaped with a cylindrical warp (like a real head turning on a
-   neck), feathered into the completely still background.
-   Blink uses the photo's OWN eyelid skin pixels, slid down over the
-   eye with a lash line — not a flat colour patch.
+   RENDERER — Face Mesh warp (primary) + slice-warp fallback.
+   Mesh mode: the photo itself NEVER rotates and the background is
+   never redrawn — only the face's own pixels move, re-projected in
+   3D over a 468-point Delaunay mesh anchored to fixed ring/border
+   points. Blink squashes the real eye pixels toward the lid line.
+   Fallback (no mesh): cylindrical slice warp of the head band,
+   blink slides the photo's own eyelid skin down over the eye.
    ================================================================ */
 var tCan=document.createElement("canvas"),hCan=document.createElement("canvas");
 function sizeWork(w,h){if(tCan.width!==w||tCan.height!==h){tCan.width=w;tCan.height=h;}if(hCan.width!==w||hCan.height!==h){hCan.width=w;hCan.height=h;}}
+
+/* destination (screen) position of every mesh point for the current yaw/pitch/blink */
+function meshDestPoints(rect){
+  var lm=state.meshLm,pts=state.meshPts,n=pts.length,dest=new Array(n);
+  var cx=rect.dx+state.meshCx*rect.dw, cy=rect.dy+state.meshCy*rect.dh;
+  var f=rect.dw*3.2;
+  var yawRad=state.yaw*Math.PI/180, pitchRad=state.pitch*Math.PI/180;
+  var cosY=Math.cos(yawRad), sinY=Math.sin(yawRad), cosP=Math.cos(pitchRad), sinP=Math.sin(pitchRad);
+  var b=state.blink, axis=state.meshEyeAxis;
+  for(var i=0;i<n;i++){
+    var p=pts[i];
+    if(p.fixed){dest[i]={x:rect.dx+p.x*rect.dw,y:rect.dy+p.y*rect.dh};continue;}
+    var nx=p.x, ny=p.y;
+    if(b>0.003&&axis&&axis[i]){
+      var ax=axis[i];
+      var t=(ax.bx-ax.ax)<1e-9?0:(nx-ax.ax)/(ax.bx-ax.ax);
+      var yl=ax.ay+(ax.by-ax.ay)*t;
+      ny=yl+(ny-yl)*(1-b*0.93);
+    }
+    var X=(nx-state.meshCx)*rect.dw, Y=(ny-state.meshCy)*rect.dh;
+    var Z=(lm[i]&&lm[i].z?lm[i].z:0)*rect.dw;
+    dest[i]=rotPointPx(X,Y,Z,cx,cy,cosY,sinY,cosP,sinP,f);
+  }
+  return dest;
+}
+
+function drawMeshWarp(ctx,W,H,rect){
+  var el=activeMediaEl(),d=mediaDims();
+  if(!el||!d||!state.meshPts||!state.meshTris)return false;
+  sizeWork(W,H);
+  var sctx=tCan.getContext("2d");
+  sctx.setTransform(1,0,0,1,0,0);
+  sctx.clearRect(0,0,W,H);
+  try{sctx.drawImage(el,rect.dx,rect.dy,rect.dw,rect.dh);}catch(e){return false;}
+  ctx.fillStyle="#07131F";ctx.fillRect(0,0,W,H);
+  ctx.drawImage(tCan,0,0);
+  var moving=Math.abs(state.yaw)>0.05||Math.abs(state.pitch)>0.05||state.blink>0.003;
+  if(!moving)return true;
+  var pts=state.meshPts,tris=state.meshTris,dest=meshDestPoints(rect);
+  var src=new Array(pts.length),i;
+  for(i=0;i<pts.length;i++)src[i]={x:rect.dx+pts[i].x*rect.dw,y:rect.dy+pts[i].y*rect.dh};
+  for(var t=0;t<tris.length;t++){
+    var tr=tris[t];
+    var s0=src[tr[0]],s1=src[tr[1]],s2=src[tr[2]];
+    var d0=dest[tr[0]],d1=dest[tr[1]],d2=dest[tr[2]];
+    var mx=Math.max(Math.abs(d0.x-s0.x),Math.abs(d0.y-s0.y),Math.abs(d1.x-s1.x),Math.abs(d1.y-s1.y),Math.abs(d2.x-s2.x),Math.abs(d2.y-s2.y));
+    if(mx<0.15)continue;
+    var m=affineFor(s0,s1,s2,d0,d1,d2);
+    if(!m)continue;
+    var gx=(d0.x+d1.x+d2.x)/3, gy=(d0.y+d1.y+d2.y)/3;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(gx+(d0.x-gx)*1.07,gy+(d0.y-gy)*1.07);
+    ctx.lineTo(gx+(d1.x-gx)*1.07,gy+(d1.y-gy)*1.07);
+    ctx.lineTo(gx+(d2.x-gx)*1.07,gy+(d2.y-gy)*1.07);
+    ctx.closePath();
+    ctx.clip();
+    ctx.setTransform(m[0],m[1],m[2],m[3],m[4],m[5]);
+    ctx.drawImage(tCan,0,0);
+    ctx.restore();
+  }
+  /* soft directional shading on the face only, for depth */
+  var r=state.realism;
+  if(r>0.02&&(Math.abs(state.yaw)>0.5||Math.abs(state.pitch)>0.5)){
+    var g=headGeom(rect);
+    var tt=clamp(state.yaw/45,-1,1);
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(g.cx,g.cy,g.rx*1.02,g.ry*1.02,0,0,Math.PI*2);
+    ctx.clip();
+    var gr=ctx.createLinearGradient(g.cx-g.rx,0,g.cx+g.rx,0);
+    gr.addColorStop(0,"rgba(10,6,4,"+(Math.max(0,-tt)*0.20*r).toFixed(3)+")");
+    gr.addColorStop(0.55,"rgba(0,0,0,0)");
+    gr.addColorStop(1,"rgba(10,6,4,"+(Math.max(0,tt)*0.20*r).toFixed(3)+")");
+    ctx.fillStyle=gr;
+    ctx.fillRect(g.cx-g.rx*1.05,g.cy-g.ry*1.05,g.rx*2.1,g.ry*2.1);
+    ctx.restore();
+  }
+  return true;
+}
 
 function headGeom(rect){
   var cx=rect.dx+state.faceCx/100*rect.dw;
@@ -642,6 +818,7 @@ function warpPoint(ex,ey,rect,g,yawRad,pitchRad){
 }
 
 function drawScene(ctx,W,H,rect){
+  if(state.meshLm&&state.meshTris&&drawMeshWarp(ctx,W,H,rect))return;
   var el=activeMediaEl(),d=mediaDims();
   ctx.fillStyle="#07131F";ctx.fillRect(0,0,W,H);
   if(!el||!d)return;
@@ -709,19 +886,19 @@ function drawLid(ctx,rect,g,yawRad,pitchRad,eye,skin){
   var b=state.blink;
   var wp=warpPoint(eye.x,eye.y,rect,g,yawRad,pitchRad);
   var eyeWp=state.eyeW/100*rect.dw;               /* eye width on screen */
-  var eyeHp=eyeWp*0.60;                            /* eye opening height */
-  var destW=eyeWp*1.18*wp.scaleX;
+  var eyeHp=eyeWp*0.46;                            /* eye opening height — kept small, like a real eye */
+  var destW=eyeWp*1.08*wp.scaleX;
   var topY=wp.y-eyeHp*0.60;
   var coverH=eyeHp*1.28*b;
   if(coverH<0.6)return;
   /* source: the real skin strip directly above this eye in the photo */
-  var swP=state.eyeW*1.18/100*d.w;
+  var swP=state.eyeW*1.08/100*d.w;
   var shP=eyeHp/rect.dh*d.h*1.15;
   var sxP=eye.x/100*d.w-swP/2;
   var syP=eye.y/100*d.h-shP-eyeHp/rect.dh*d.h*0.10;
   ctx.save();
   ctx.beginPath();
-  ctx.ellipse(wp.x,wp.y,destW/2,eyeHp*0.66,0,0,Math.PI*2);
+  ctx.ellipse(wp.x,wp.y,destW/2,eyeHp*0.6,0,0,Math.PI*2);
   ctx.clip();
   try{ctx.drawImage(el,sxP,syP,swP,shP,wp.x-destW/2,topY,destW,coverH+eyeHp*0.12);}catch(e){}
   /* soft shadow deepening toward the lash line, in the photo's own skin tone */
@@ -750,7 +927,7 @@ function steppedTarget(steps,phase){
 }
 
 /* ---------- animation loop: spring-smooth state, then one canvas render ---------- */
-var lastT=performance.now(),hudTimer=0,sampleTimer=0;
+var lastT=performance.now(),hudTimer=0,sampleTimer=0,renderKey="";
 function loop(now){
   var dt=Math.min(50,now-lastT);lastT=now;
   var dtS=Math.max(dt,1)/1000;
@@ -784,9 +961,14 @@ function loop(now){
     else if(p<0.35){var q=p/0.35;state.blink=1-Math.pow(1-q,3);}        /* quick close */
     else{var q2=(p-0.35)/0.65;state.blink=1-(q2*q2*(3-2*q2));}          /* gentle open */
   }
-  drawScene(sctx,canvas.width,canvas.height,{dx:0,dy:0,dw:canvas.width,dh:canvas.height});
+  /* skip the redraw when nothing changed — a still photo costs zero frames */
+  var key=state.yaw.toFixed(2)+"|"+state.pitch.toFixed(2)+"|"+state.blink.toFixed(3)+"|"+state.meshVer+"|"+canvas.width+"x"+canvas.height+"|"+state.realism.toFixed(2);
+  var liveSrc=(state.source==="video"||state.source==="camera");
+  if(liveSrc||key!==renderKey){renderKey=key;drawScene(sctx,canvas.width,canvas.height,{dx:0,dy:0,dw:canvas.width,dh:canvas.height});}
   if(now-hudTimer>120){hudTimer=now;hudAngle.textContent="মুখের কোণ: "+Math.round(state.yaw)+"°";hudBlink.textContent=state.blink>0.55?"চোখ: বন্ধ (Blink)":"চোখ: খোলা";}
-  if((state.source==="video"||state.source==="camera")&&now-sampleTimer>1800){sampleTimer=now;sampleSkin();}
+  if(liveSrc&&now-sampleTimer>1800){sampleTimer=now;sampleSkin();}
+  /* keep the mesh tracked to the moving face on video / camera */
+  if(liveSrc&&!state.detectBusy&&now-state.lastMeshDetect>1400){state.lastMeshDetect=now;detectFace(false);}
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
