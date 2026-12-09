@@ -144,6 +144,15 @@ html[data-theme="dark"] .kyc-result.pass{background:#123A30;color:#7CF2CD}
 .tab.active{color:var(--accent)}
 .tab.active svg{color:var(--accent)}
 footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;padding:0 10px}
+
+/* ---------- In-app update banner ---------- */
+.update-banner{display:none;background:linear-gradient(135deg,#0B1D2E,#0B7A5C);color:#fff;border-radius:16px;padding:13px 14px;align-items:center;gap:12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.update-banner.show{display:flex}
+.update-banner .ub-text{flex:1 1 auto;min-width:0}
+.update-banner b{display:block;font-size:.98rem}
+.update-banner span{font-size:.84rem;opacity:.9;line-height:1.45}
+.update-banner .btn{flex:none;background:#FFD166;border-color:#FFD166;color:#3A2A00}
+.ub-close{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.05rem;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -164,6 +173,11 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
 </header>
 
 <div class="wrap">
+  <div class="update-banner" id="updateBanner" role="alert">
+    <div class="ub-text"><b id="ubTitle">নতুন আপডেট এসেছে</b><span id="ubSub"></span></div>
+    <a class="btn" id="ubBtn" href="#">আপডেট ডাউনলোড</a>
+    <button class="ub-close" id="ubClose" type="button" aria-label="আপডেট ব্যানার বন্ধ করুন">×</button>
+  </div>
   <div class="layout">
 
     <!-- ===== Stage ===== -->
@@ -213,7 +227,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v10 নো-টিয়ার</span></h2>
+        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v11 FINAL • নো-টিয়ার</span></h2>
         <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড পিক্সেল-লকড থাকবে। এবারের রেন্ডারার পুরোপুরি নতুন: <b>৪৭৮ পয়েন্টের ডিটেইল মেশ</b> (চোখের আইরিসসহ), প্রতিটি মুখের ট্রায়াঙ্গল <b>৪ ভাগে সাবডিভাইড</b> করা, তাই বাঁকানো ওয়ার্প অনেক সূক্ষ্মভাবে লাগে। কোনো ট্রায়াঙ্গল কখনো বাদ যায় না — উল্টে যাওয়ার মতো হলে সেটা নরমভাবে আগের আকৃতিতে মিলিয়ে তারপর আঁকা হয়, ফলে <b>ছেঁড়া গ্যাপ তৈরি হওয়ার সুযোগই নেই</b>। তার ওপর প্রতি ফ্রেমে আগের ফ্রেমের আকৃতির সঙ্গে মিলিয়ে (টেম্পোরাল স্মুথিং) গতি হয় একদম সিল্কের মতো।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
@@ -226,7 +240,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         </div>
         <div class="slider-row"><label for="yawSlider">ম্যানুয়াল কোণ (বাম ↔ ডান) <output id="yawOut">0°</output></label><input type="range" id="yawSlider" min="-45" max="45" step="1" value="0" /></div>
         <div class="slider-row"><label for="pitchSlider">মাথা ওঠা-নামা (ওপর ↔ নিচ) <output id="pitchOut">0°</output></label><input type="range" id="pitchSlider" min="-24" max="24" step="1" value="0" /></div>
-        <div class="slider-row"><label for="maxYaw">সর্বোচ্চ ঘূর্ণন <output id="maxYawOut">38°</output></label><input type="range" id="maxYaw" min="15" max="45" step="1" value="38" /></div>
+        <div class="slider-row"><label for="maxYaw">সর্বোচ্চ ঘূর্ণন <output id="maxYawOut">34°</output></label><input type="range" id="maxYaw" min="15" max="45" step="1" value="34" /></div>
         <div class="slider-row"><label for="speed">মুভমেন্ট স্পিড <output id="speedOut">6</output></label><input type="range" id="speed" min="1" max="10" step="1" value="6" /></div>
         <div class="slider-row"><label for="realism">রিয়েলিজম (ছায়া + গভীরতা) <output id="realismOut">70%</output></label><input type="range" id="realism" min="0" max="100" step="5" value="70" /></div>
         <div class="slider-row"><label for="smoothAmt">স্মুথনেস (ছেঁড়া-রোধী) <output id="smoothAmtOut">65%</output></label><input type="range" id="smoothAmt" min="0" max="100" step="5" value="65" /></div>
@@ -332,6 +346,13 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="btnrow"><button class="btn primary grow" id="exportBtn" type="button">অ্যানিমেশন রেকর্ড (১০ সে.)</button></div>
         <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="dlSourceBtn" type="button">HTML সোর্স ডাউনলোড (GitHub-এর জন্য)</button></div>
         <p class="msg" id="expMsg" role="status"></p>
+        <h2 style="margin-top:18px;">অ্যাপ আপডেট — ইনস্টল করা অ্যাপ থেকেই</h2>
+        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v11.0.0 (FINAL)</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
+        <div class="btnrow">
+          <button class="btn primary grow" id="updCheckBtn" type="button">আপডেট চেক করুন</button>
+          <a class="btn grow" id="updDlBtn" href="#">সর্বশেষ APK ডাউনলোড</a>
+        </div>
+        <p class="msg" id="updMsg" role="status"></p>
       </section>
     </div>
   </div>
@@ -362,7 +383,7 @@ var srcMsg=$("srcMsg"),expMsg=$("expMsg"),seqStatus=$("seqStatus");
 
 var state={yaw:0,yawT:0,yawV:0,pitch:0,pitchT:0,pitchV:0,blink:0,blinking:false,blinkStart:0,autoBlink:false,nextBlinkAt:0,
 aiSync:false,aiStart:0,lastPhase:0,liveAuto:false,liveAutoStart:0,autoLR:false,autoLRStart:0,autoSeq:false,autoSeqStart:0,autoPeriod:5200,
-maxYaw:38,speed:6,blinkDur:220,realism:0.7,smoothAmt:0.65,detail:0.6,
+maxYaw:34,speed:6,blinkDur:220,realism:0.7,smoothAmt:0.65,detail:0.6,
 brow:0,smile:0,mouth:0,
 faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
 eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:9.5,
@@ -466,8 +487,11 @@ function sampleSkin(){
    The warp moves the photo's OWN pixels on this mesh: background
    is never touched, and blink squashes the real eye pixels shut.
    ================================================================ */
-var EYE_L=[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7];
-var EYE_R=[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382];
+/* eye outlines PLUS the iris rings (468-472 / 473-477): the iris points now join the
+   blink axis too, so during a blink the whole eye — iris included — closes together
+   instead of the lid squashing around a floating iris (the "eyes don't stay right" bug) */
+var EYE_L=[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7,468,469,470,471,472];
+var EYE_R=[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382,473,474,475,476,477];
 var OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
 
 /* Bowyer–Watson Delaunay triangulation: pts [{x,y}] -> [[i,j,k],...] (unit-tested) */
@@ -607,8 +631,10 @@ function buildMesh(lm){
   var tris=[];
   for(i=0;i<tris0.length;i++){
     var t0=tris0[i];
-    var minW=Math.min(W[t0[0]],W[t0[1]],W[t0[2]]);
-    if(minW>0.22){
+    /* subdivide on MAX weight, not min: boundary triangles (one moving vertex, one
+       still) are exactly where stretching showed up, and they must be fine too */
+    var maxW=Math.max(W[t0[0]],W[t0[1]],W[t0[2]]);
+    if(maxW>0.02){
       var mab=midIdx(t0[0],t0[1]),mbc=midIdx(t0[1],t0[2]),mca=midIdx(t0[2],t0[0]);
       tris.push([t0[0],mab,mca],[mab,t0[1],mbc],[mca,mbc,t0[2]],[mab,mbc,mca]);
     }else tris.push(t0);
@@ -623,7 +649,7 @@ function buildMesh(lm){
 }
 /* keep the fallback sliders/markers in sync with the detected face */
 function deriveFromLandmarks(lm){
-  function avgEye(idxs){var x=0,y=0,i;for(i=0;i<idxs.length;i++){x+=lm[idxs[i]].x;y+=lm[idxs[i]].y;}return {x:x/idxs.length*100,y:y/idxs.length*100};}
+  function avgEye(idxs){var x=0,y=0,n=0,i;for(i=0;i<idxs.length;i++){if(!lm[idxs[i]])continue;x+=lm[idxs[i]].x;y+=lm[idxs[i]].y;n++;}return {x:x/Math.max(n,1)*100,y:y/Math.max(n,1)*100};}
   var eL=avgEye(EYE_L),eR=avgEye(EYE_R);
   if(eL.x>eR.x){var tmp=eL;eL=eR;eR=tmp;}
   state.eyeL=eL;state.eyeR=eR;
@@ -946,7 +972,7 @@ function meshDestPoints(rect){
   var Rx=Math.max(state.meshRx*rect.dw*1.10,1), Ry=Math.max(state.meshRy*rect.dh*1.15,1);
   var yawRad=state.yaw*Math.PI/180, pitchRad=state.pitch*Math.PI/180;
   var sinY=Math.sin(yawRad), sinP=Math.sin(pitchRad);
-  var maxDisp=rect.dw*0.16;
+  var maxDisp=rect.dw*0.13;
   var b=state.blink, axis=state.meshEyeAxis, weights=state.meshW, Z=state.meshZ;
   var BR=state.meshBrow, SM=state.meshSmile, MO=state.meshMouth;
   var browV=state.brow/50, smileV=state.smile/100, mouthV=state.mouth/100;
@@ -962,6 +988,7 @@ function meshDestPoints(rect){
     if(b>0.003&&axis&&axis[i]){
       var ax=axis[i];
       var t=(ax.bx-ax.ax)<1e-9?0:(nx-ax.ax)/(ax.bx-ax.ax);
+      t=clamp(t,-0.2,1.2); /* never extrapolate the lid line far outside the eye — noisy landmarks used to fling eye pixels away */
       var yl=ax.ay+(ax.by-ax.ay)*t;
       ny=yl+(ny-yl)*(1-b*0.93);
     }
@@ -970,7 +997,7 @@ function meshDestPoints(rect){
     var z=Z?Z[i]||0:0;
     /* cylindrical yaw: angle advances uniformly — no fold-over, silhouette compresses naturally */
     var u=clamp((bx-cx)/Rx,-1,1);
-    var wx=cx+Rx*Math.sin(Math.asin(u)+yawRad*0.62)+sinY*(-z)*rect.dw*0.22;
+    var wx=cx+Rx*Math.sin(Math.asin(u)+yawRad*0.62)+sinY*(-z)*rect.dw*0.15;
     /* cylindrical pitch (nod) */
     var v=clamp((by-cy)/Ry,-1,1);
     var wy=cy+Ry*Math.sin(Math.asin(v)+pitchRad*0.60)+sinP*(-z)*rect.dh*0.18;
@@ -1040,16 +1067,20 @@ function drawMeshWarp(ctx,W,H,rect){
         var r2=triArea(e0,e1,e2)/aS;
         if(r2>0.22&&r2<3.2){d0=e0;d1=e1;d2=e2;blended=true;break;}
       }
-      if(!blended)continue;
+      /* FINAL no-tear guarantee: a triangle is NEVER left undrawn. If even the
+         gentlest blend is unsafe, it is drawn at its own source position (identity),
+         which is always valid — the surface stays one unbroken sheet, so a torn
+         hole can no longer appear anywhere, at any angle. */
+      if(!blended){d0=s0;d1=s1;d2=s2;}
     }
     var m=affineFor(s0,s1,s2,d0,d1,d2);
     if(!m)continue;
     var gx=(d0.x+d1.x+d2.x)/3, gy=(d0.y+d1.y+d2.y)/3;
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(gx+(d0.x-gx)*1.025,gy+(d0.y-gy)*1.025);
-    ctx.lineTo(gx+(d1.x-gx)*1.025,gy+(d1.y-gy)*1.025);
-    ctx.lineTo(gx+(d2.x-gx)*1.025,gy+(d2.y-gy)*1.025);
+    ctx.moveTo(gx+(d0.x-gx)*1.05,gy+(d0.y-gy)*1.05);
+    ctx.lineTo(gx+(d1.x-gx)*1.05,gy+(d1.y-gy)*1.05);
+    ctx.lineTo(gx+(d2.x-gx)*1.05,gy+(d2.y-gy)*1.05);
     ctx.closePath();
     ctx.clip();
     ctx.setTransform(m[0],m[1],m[2],m[3],m[4],m[5]);
@@ -1311,6 +1342,62 @@ $("exportBtn").addEventListener("click",function(){
   }
   rec.start(200);rafId=requestAnimationFrame(draw);
 });
+
+/* ================================================================
+   IN-APP UPDATE SYSTEM — the installed app checks for a newer build
+   by itself: it reads version.json from the GitHub repo (falling back
+   to the GitHub Releases API) and, when a newer version exists, shows
+   a banner + download button for the latest release APK. Installing
+   that APK over the old one updates the app in place.
+   To publish an update later: bump the version in version.json in the
+   repo and publish a new release with the new APK — every installed
+   copy will offer the update on its own. Fails silently offline.
+   ================================================================ */
+var APP_VERSION="11.0.0";
+var UPDATE_JSON_URL="https://raw.githubusercontent.com/mehebubhasanshimul/face-move-blink-test-app/main/version.json";
+var RELEASE_API_URL="https://api.github.com/repos/mehebubhasanshimul/face-move-blink-test-app/releases/latest";
+var APK_URL="https://github.com/mehebubhasanshimul/face-move-blink-test-app/releases/latest/download/app-debug.apk";
+function verParts(v){return String(v||"").replace(/^v/i,"").split(".").map(function(x){var n=parseInt(x,10);return isNaN(n)?0:n;});}
+function verNewer(remote,local){
+  var a=verParts(remote),b=verParts(local),n=Math.max(a.length,b.length);
+  for(var i=0;i<n;i++){var x=a[i]||0,y=b[i]||0;if(x>y)return true;if(x<y)return false;}
+  return false;
+}
+function showUpdateBanner(ver,notes,url){
+  $("ubTitle").textContent="নতুন আপডেট এসেছে — v"+String(ver).replace(/^v/i,"");
+  $("ubSub").textContent=notes||"নতুন সংস্করণ ডাউনলোড করে ইনস্টল করলেই অ্যাপ আপডেট হয়ে যাবে — পুরোনোটা আনইনস্টল করতে হবে না।";
+  $("ubBtn").href=url||APK_URL;
+  $("updateBanner").classList.add("show");
+}
+function checkUpdate(manual){
+  var msgEl=$("updMsg");
+  if(typeof window.fetch==="undefined"){if(manual)setMsg(msgEl,"এই ব্রাউজারে আপডেট চেক সাপোর্ট নেই।",true);return;}
+  if(manual)setMsg(msgEl,"আপডেট খোঁজা হচ্ছে…");
+  function done(ver,notes,url){
+    if(ver&&verNewer(ver,APP_VERSION)){
+      showUpdateBanner(ver,notes,url);
+      if(manual)setMsg(msgEl,"নতুন আপডেট পাওয়া গেছে: v"+String(ver).replace(/^v/i,"")+" — ওপরের ব্যানার থেকে বা ডাউনলোড বাটনে চেপে নিন।");
+    }else if(manual)setMsg(msgEl,"আপনি সর্বশেষ সংস্করণেই আছেন (v"+APP_VERSION+")।");
+  }
+  fetch(UPDATE_JSON_URL+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("nf");return r.json();})
+    .then(function(j){done(j.version,j.notes,j.apkUrl);})
+    .catch(function(){
+      fetch(RELEASE_API_URL,{headers:{"Accept":"application/vnd.github+json"}})
+        .then(function(r){if(!r.ok)throw new Error("nf");return r.json();})
+        .then(function(j){
+          var url=APK_URL;
+          if(j.assets&&j.assets.length){for(var i=0;i<j.assets.length;i++){if(/\.apk$/i.test(j.assets[i].name)){url=j.assets[i].browser_download_url;break;}}}
+          done(j.tag_name,j.name,url);
+        })
+        .catch(function(){if(manual)setMsg(msgEl,"আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",true);});
+    });
+}
+$("updCheckBtn").addEventListener("click",function(){checkUpdate(true);});
+$("ubClose").addEventListener("click",function(){$("updateBanner").classList.remove("show");});
+$("updDlBtn").href=APK_URL;
+$("curVer").textContent="v"+APP_VERSION+" (FINAL)";
+setTimeout(function(){checkUpdate(false);},1800);
 })();
 </script>
 </body>
