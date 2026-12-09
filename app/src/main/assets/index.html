@@ -121,7 +121,7 @@ html[data-theme="dark"] .kyc-result.pass{background:#123A30;color:#7CF2CD}
 
 /* ---------- Bottom tab bar (app style) ---------- */
 .tabbar{flex:none;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(10,25,40,.14);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.tabbar-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 .ai-hero{background:linear-gradient(135deg,#0B1D2E,#0B7A5C);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
 .ai-hero h3{margin:0 0 6px;font-size:1.05rem}
 .ai-hero p{margin:0;opacity:.92;font-size:.9rem;line-height:1.5}
@@ -153,6 +153,45 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
 .update-banner span{font-size:.84rem;opacity:.9;line-height:1.45}
 .update-banner .btn{flex:none;background:#FFD166;border-color:#FFD166;color:#3A2A00}
 .ub-close{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.05rem;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center}
+
+/* ---------- Settings / Developer ---------- */
+.hdr-upd{background:#FFD166;border:1px solid #FFD166;color:#3A2A00;border-radius:999px;padding:0 13px;height:42px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.hdr-upd svg{width:17px;height:17px}
+.hdr-upd:active{transform:translateY(1px)}
+@media(max-width:560px){.free-pill{display:none}.hdr-upd span{display:none}.hdr-upd{padding:0;width:42px;justify-content:center}}
+.set-group{border:1px solid var(--line);background:var(--panel-2);border-radius:16px;padding:14px;margin-bottom:14px}
+.set-group>h3{margin:0 0 4px;font-size:.98rem;display:flex;align-items:center;gap:8px}
+.set-group>h3 svg{width:19px;height:19px;color:var(--accent)}
+.set-group>.sub{margin:0 0 10px}
+.set-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.set-row:first-of-type{border-top:0}
+.set-row .tx{flex:1 1 auto;min-width:0}
+.set-row .tx b{display:block;font-size:.93rem}
+.set-row .tx span{font-size:.8rem;color:var(--muted);line-height:1.4;display:block}
+.tgl{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer;flex:none;min-width:76px;min-height:38px}
+.tgl[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.seg button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 11px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;min-height:38px}
+.seg button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.stat-box span{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.stat-box b{font-size:.95rem;font-variant-numeric:tabular-nums;font-family:Sora,sans-serif}
+.log-box{background:#0A1622;color:#B9E8D4;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;line-height:1.65;height:132px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin-top:10px}
+.dev-overlay{position:absolute;top:48px;right:10px;z-index:9;display:none;background:rgba(4,12,20,.85);color:#8CF5CF;border:1px solid rgba(47,211,166,.45);border-radius:10px;padding:7px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;line-height:1.6;pointer-events:none;white-space:pre}
+.dev-overlay.show{display:block}
+.ver-hero{background:linear-gradient(135deg,#0B1D2E,#0B7A5C);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.ver-hero .vh-tx{flex:1 1 auto;min-width:0}
+.ver-hero h3{margin:0 0 4px;font-size:1.05rem}
+.ver-hero p{margin:0;opacity:.92;font-size:.88rem;line-height:1.5}
+.ver-badge{background:#FFD166;color:#3A2A00;border-radius:12px;padding:9px 12px;font-family:Sora,sans-serif;font-weight:800;font-size:.95rem;text-align:center;flex:none;line-height:1.25}
+.ver-badge small{display:block;font-size:.64rem;font-weight:700;opacity:.75}
+.about-card{display:flex;gap:12px;align-items:center}
+.about-card .logo{width:52px;height:52px;border:1px solid var(--line)}
+.help-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.help-list li{display:flex;gap:9px;font-size:.88rem;line-height:1.5}
+.help-list li b{color:var(--accent);font-family:Sora,sans-serif;flex:none}
 </style>
 </head>
 <body>
@@ -165,6 +204,8 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
       <div class="dev">Developer: <b>MEHEBUB HASAN SHIMUL</b></div>
     </div>
     <span class="free-pill">সব ফিচার ফ্রি</span>
+    <button class="hdr-upd" id="hdrUpdateBtn" type="button" aria-label="আপডেট চেক করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>আপডেট</span></button>
+    <button class="icon-btn" id="hdrSettingsBtn" type="button" aria-label="সেটিংস খুলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="থিম বদলান">
       <svg id="themeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       <svg id="themeSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -195,6 +236,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="detect-pill" id="detectPill">ফেস ডিটেকশন: অপেক্ষা করুন…</div>
         <div class="kyc-banner" id="kycBanner"><b id="kycInstruction">সামনে তাকান</b><span id="kycSub">Liveness চলছে…</span><div class="kyc-progress"><i id="kycBar"></i></div></div>
         <div class="rec-dot" id="recDot"><i></i>REC</div>
+        <div class="dev-overlay" id="devOverlay">DEV</div>
         <div class="hud">
           <span id="hudAngle">মুখের কোণ: 0°</span>
           <span id="hudBlink">চোখ: খোলা</span>
@@ -227,8 +269,8 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v11 FINAL • নো-টিয়ার</span></h2>
-        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড পিক্সেল-লকড থাকবে। এবারের রেন্ডারার পুরোপুরি নতুন: <b>৪৭৮ পয়েন্টের ডিটেইল মেশ</b> (চোখের আইরিসসহ), প্রতিটি মুখের ট্রায়াঙ্গল <b>৪ ভাগে সাবডিভাইড</b> করা, তাই বাঁকানো ওয়ার্প অনেক সূক্ষ্মভাবে লাগে। কোনো ট্রায়াঙ্গল কখনো বাদ যায় না — উল্টে যাওয়ার মতো হলে সেটা নরমভাবে আগের আকৃতিতে মিলিয়ে তারপর আঁকা হয়, ফলে <b>ছেঁড়া গ্যাপ তৈরি হওয়ার সুযোগই নেই</b>। তার ওপর প্রতি ফ্রেমে আগের ফ্রেমের আকৃতির সঙ্গে মিলিয়ে (টেম্পোরাল স্মুথিং) গতি হয় একদম সিল্কের মতো।</p>
+        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v13 • সেটিংস + ডেভলপার</span></h2>
+        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড স্থির থাকবে। <b>v12-তে আসল সমস্যাটা ধরে ঠিক করা হয়েছে:</b> আগে মুখের কিনারার পয়েন্টগুলো পুরো জোরে নড়ত আর ঠিক বাইরের রিং একদম আটকানো ছিল, তাই চোয়াল-গলার কাছে এক সারি ট্রায়াঙ্গলে সব টান জমে কালো ছেঁড়া দাগ পড়ত। এখন <b>বাইরের রিংও ধাপে ধাপে আংশিক নড়ে</b> (৩০% → ১০% → ০), আর পুরো মুভমেন্ট-ফিল্ডটা <b>প্রতিবেশী পয়েন্টগুলোর সঙ্গে মিলিয়ে স্মুথ</b> করা হয় — কোনো একটা জায়গা একা টান খেয়ে ছিঁড়তে পারে না। ৩০°-এর বেশি কোণে গতিও নিজে নিজে নরম হয়ে আসে, যাতে ফেসের আকৃতি ভেঙে না যায়।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
@@ -347,12 +389,118 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="dlSourceBtn" type="button">HTML সোর্স ডাউনলোড (GitHub-এর জন্য)</button></div>
         <p class="msg" id="expMsg" role="status"></p>
         <h2 style="margin-top:18px;">অ্যাপ আপডেট — ইনস্টল করা অ্যাপ থেকেই</h2>
-        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v11.0.0 (FINAL)</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
+        <p class="sub">বর্তমান সংস্করণ: <b id="curVer">v13.0.0</b>। অ্যাপ খুললেই নিজে আপডেট চেক করে — নতুন সংস্করণ থাকলে ওপরে ব্যানার আসবে। ডাউনলোড বাটনে চাপলে নতুন APK নামবে; সেটা ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে, আনইনস্টল করা লাগবে না।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="updCheckBtn" type="button">আপডেট চেক করুন</button>
           <a class="btn grow" id="updDlBtn" href="#">সর্বশেষ APK ডাউনলোড</a>
         </div>
         <p class="msg" id="updMsg" role="status"></p>
+      </section>
+
+      <section class="panel" data-panel="settings" aria-label="সেটিংস ও ডেভলপার">
+        <div class="ver-hero">
+          <div class="vh-tx">
+            <h3>FaceMove Pro — আপডেট সেন্টার</h3>
+            <p>নতুন সংস্করণ এলে অ্যাপ নিজে জানিয়ে দেবে। এখান থেকেও যেকোনো সময় চেক করে সর্বশেষ APK ডাউনলোড করা যাবে — ইনস্টল করলেই পুরোনো অ্যাপের ওপরেই আপডেট হয়ে যাবে।</p>
+          </div>
+          <div class="ver-badge"><small>বর্তমান সংস্করণ</small><span id="setVer">v13.0.0</span></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary grow" id="setUpdCheckBtn" type="button" style="min-height:52px;">আপডেট চেক করুন</button>
+          <a class="btn grow" id="setUpdDlBtn" href="#" style="min-height:52px;">সর্বশেষ APK ডাউনলোড</a>
+        </div>
+        <p class="msg" id="setUpdMsg" role="status"></p>
+
+        <div class="set-group" style="margin-top:14px;">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>অ্যাপ সেটিংস</h3>
+          <p class="sub">সব সেটিংস সঙ্গে সঙ্গে কার্যকর হয় — এই সেশনের জন্যই প্রযোজ্য।</p>
+          <div class="set-row">
+            <div class="tx"><b>থিম</b><span>লাইট, ডার্ক অথবা ফোনের সিস্টেম অনুযায়ী</span></div>
+            <div class="seg" id="themeSeg">
+              <button type="button" data-theme-val="light">লাইট</button>
+              <button type="button" data-theme-val="dark">ডার্ক</button>
+              <button type="button" data-theme-val="system">সিস্টেম</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>প্রিভিউ কোয়ালিটি</b><span>কম কোয়ালিটি = ধীর ফোনেও মসৃণ চলবে, বেশি = সবচেয়ে পরিষ্কার</span></div>
+            <div class="seg" id="qualitySeg">
+              <button type="button" data-q="low">কম</button>
+              <button type="button" data-q="medium">মাঝারি</button>
+              <button type="button" data-q="high" class="active">বেশি</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>অটো ফেস ডিটেকশন</b><span>নতুন ছবি/ভিডিও লোড হলেই নিজে ফেস মেশ খুঁজবে</span></div>
+            <button class="tgl" id="tglAutoDetect" type="button" aria-pressed="true">চালু</button>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>HUD তথ্য (কোণ / চোখ / সোর্স)</b><span>প্রিভিউর নিচের তথ্য-চিপগুলো দেখান বা লুকান</span></div>
+            <button class="tgl" id="tglHud" type="button" aria-pressed="true">চালু</button>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>অটো ব্লিঙ্ক (ডিফল্ট)</b><span>চালু রাখলে চোখ নিজে নিজে নিয়মিত পলক ফেলবে</span></div>
+            <button class="tgl" id="tglAutoBlink" type="button" aria-pressed="false">বন্ধ</button>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>সব রিসেট</b><span>মুভমেন্ট, এক্সপ্রেশন, মেশ ও সেটিংস ডিফল্টে ফিরিয়ে নিন</span></div>
+            <button class="btn" id="resetAllBtn" type="button" style="flex:none;">রিসেট করুন</button>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>ডেভলপার অপশন</h3>
+          <p class="sub">রেন্ডারার, মেশ আর পারফরম্যান্সের ভেতরের অবস্থা — সমস্যা খুঁজতে ও টিউন করতে।</p>
+          <div class="set-row">
+            <div class="tx"><b>ডিবাগ ওভারলে</b><span>প্রিভিউর ওপরে FPS, মেশ পয়েন্ট ও রেন্ডার-সময় লাইভ দেখান</span></div>
+            <button class="tgl" id="tglDevOverlay" type="button" aria-pressed="false">বন্ধ</button>
+          </div>
+          <div class="set-row">
+            <div class="tx"><b>মেশ ওয়্যারফ্রেম</b><span>ওয়ার্প মেশের ট্রায়াঙ্গলগুলো লাইন দিয়ে দেখান (ডিবাগের জন্য)</span></div>
+            <button class="tgl" id="tglWireframe" type="button" aria-pressed="false">বন্ধ</button>
+          </div>
+          <div class="slider-row"><label for="warpStrength">ওয়ার্প স্ট্রেংথ (মুভমেন্টের জোর) <output id="warpStrengthOut">100%</output></label><input type="range" id="warpStrength" min="40" max="130" step="5" value="100" /></div>
+          <div class="slider-row"><label for="smoothPass">মেশ স্মুথিং পাস (ছেঁড়া-রোধ) <output id="smoothPassOut">2</output></label><input type="range" id="smoothPass" min="0" max="4" step="1" value="2" /></div>
+          <div class="stat-grid">
+            <div class="stat-box"><span>অ্যাপ সংস্করণ</span><b id="stVer">v13.0.0</b></div>
+            <div class="stat-box"><span>মেশ পয়েন্ট</span><b id="stPts">—</b></div>
+            <div class="stat-box"><span>ট্রায়াঙ্গল</span><b id="stTris">—</b></div>
+            <div class="stat-box"><span>FPS</span><b id="stFps">—</b></div>
+            <div class="stat-box"><span>ক্যানভাস সাইজ</span><b id="stCanvas">—</b></div>
+            <div class="stat-box"><span>সোর্স</span><b id="stSrc">স্যাম্পল</b></div>
+          </div>
+          <div class="btnrow" style="margin-top:12px">
+            <button class="btn grow" id="devRedetectBtn" type="button">ফোর্স রি-ডিটেক্ট</button>
+            <button class="btn grow" id="devClearMeshBtn" type="button">মেশ মুছুন</button>
+            <button class="btn grow" id="devBlinkTestBtn" type="button">ব্লিঙ্ক টেস্ট ×৩</button>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn grow" id="devInfoBtn" type="button">ডিবাগ তথ্য ডাউনলোড (.json)</button>
+            <button class="btn grow" id="devLogClearBtn" type="button">লগ মুছুন</button>
+          </div>
+          <div class="log-box" id="devLog" aria-label="ডেভলপার লগ"></div>
+        </div>
+
+        <div class="set-group">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>কীভাবে ব্যবহার করবেন</h3>
+          <ul class="help-list">
+            <li><b>1</b><span>ছবি / ভিডিও / ক্যামেরা থেকে মুখ লোড করুন — <b>অটো ফেস</b> চাপলে ৪৭৮ পয়েন্টের মেশ বসে যাবে।</span></li>
+            <li><b>2</b><span>মুভমেন্ট ট্যাবে Turn Left / Right, ওপরে-নিচে, Blink আর এক্সপ্রেশন নিয়ন্ত্রণ করুন।</span></li>
+            <li><b>3</b><span>ছেঁড়া ভাব দেখলে স্মুথনেস বাড়ান, সর্বোচ্চ ঘূর্ণন ৩০°–৩৪° রাখুন, দরকারে ডেভলপার অপশনে স্মুথিং পাস বাড়িয়ে দিন।</span></li>
+            <li><b>4</b><span>AI ভিডিও বা KYC ট্যাব থেকে ১০ সেকেন্ডের ভিডিও বানিয়ে ডাউনলোড করুন।</span></li>
+          </ul>
+        </div>
+
+        <div class="set-group" style="margin-bottom:0;">
+          <h3>অ্যাপ সম্পর্কে</h3>
+          <div class="about-card">
+            <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" width="36" height="36"><circle cx="24" cy="24" r="21" stroke="#0B7A5C" stroke-width="3"/><circle cx="17" cy="21" r="2.6" fill="#0E1B2C"/><circle cx="31" cy="21" r="2.6" fill="#0E1B2C"/><path d="M16 31c2.5 3 5.2 4.2 8 4.2S29.5 34 32 31" stroke="#12324F" stroke-width="3" stroke-linecap="round"/><path d="M8 24h5M35 24h5" stroke="#0B7A5C" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div>
+              <b style="display:block;">FaceMove Pro</b>
+              <span style="font-size:.85rem;color:var(--muted);">Developer: <b style="color:var(--ink);">MEHEBUB HASAN SHIMUL</b><br />সংস্করণ <span id="aboutVer">v13.0.0</span> • প্যাকেজ: com.cyberteamhelp.facemovepro<br />সব প্রসেসিং আপনার ডিভাইসেই হয় — ছবি কোথাও আপলোড হয় না।</span>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   </div>
@@ -367,6 +515,7 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <button class="tab" type="button" data-tab="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>অটো লাইভ</button>
     <button class="tab" type="button" data-tab="aivideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>AI ভিডিও</button>
     <button class="tab" type="button" data-tab="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>KYC ও ভিডিও</button>
+    <button class="tab" type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>সেটিংস</button>
   </div>
 </nav>
 
@@ -387,9 +536,10 @@ maxYaw:34,speed:6,blinkDur:220,realism:0.7,smoothAmt:0.65,detail:0.6,
 brow:0,smile:0,mouth:0,
 faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
 eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:9.5,
-meshLm:null,meshPts:null,meshTris:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshZ:null,meshBrow:null,meshSmile:null,meshMouth:null,prevDest:null,prevDestVer:-1,meshVer:0,lastMeshDetect:0,detectRetries:0,
+meshLm:null,meshPts:null,meshTris:null,meshAdj:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshZ:null,meshBrow:null,meshSmile:null,meshMouth:null,prevDest:null,prevDestVer:-1,meshVer:0,lastMeshDetect:0,detectRetries:0,
 skinL:null,skinR:null,
-source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false};
+source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false,
+quality:"high",qualityCap:1150,autoDetect:true,showHud:true,devOverlay:false,wireframe:false,warpStrength:1,smoothPasses:2,fps:0,renderMs:0};
 
 function setMsg(el,t,err){el.textContent=t||"";el.className="msg"+(err?" err":"");}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -429,7 +579,7 @@ function layoutFrame(){
   frame.style.left=((W-fw)/2)+"px";frame.style.top=((H-fh)/2)+"px";
   var dpr=Math.min(window.devicePixelRatio||1,2);
   var cw=Math.round(fw*dpr),ch=Math.round(fh*dpr);
-  var cap=1150,sc=Math.min(1,cap/Math.max(cw,ch));
+  var cap=state.qualityCap,sc=Math.min(1,cap/Math.max(cw,ch));
   cw=Math.max(2,Math.round(cw*sc));ch=Math.max(2,Math.round(ch*sc));
   if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
   layoutFace();
@@ -580,13 +730,22 @@ function buildMesh(lm){
     var rr=Math.sqrt(Math.pow((lm[i].x-cx)/rxN,2)+Math.pow((lm[i].y-cy)/ryN,2));
     weights[i]=1-smooth((rr-0.90)/0.65);
   }
+  /* The anchor rings are NO LONGER fully fixed. In v11 they were pinned at weight 0
+     while the jaw edge moved at ~0.93, so all the shear concentrated in one ring of
+     triangles at the jaw/neck — those stretched triangles smeared dark beard/shirt
+     pixels into the black torn wedges in the user's screenshots. Now ring 1 follows
+     at 30% and ring 2 at 10%, so the movement ramps down in steps and no single
+     triangle row has to absorb the whole turn. */
+  var ringW={};
   for(i=0;i<OVAL.length;i+=2){
     var q=lm[OVAL[i]];
-    pts.push({x:clamp(cx+(q.x-cx)*1.22,0.004,0.996),y:clamp(cy+(q.y-cy)*1.20,0.004,0.996),fixed:true});
+    ringW[pts.length]=0.30;
+    pts.push({x:clamp(cx+(q.x-cx)*1.22,0.004,0.996),y:clamp(cy+(q.y-cy)*1.20,0.004,0.996)});
   }
   for(i=0;i<OVAL.length;i+=3){
     var q2=lm[OVAL[i]];
-    pts.push({x:clamp(cx+(q2.x-cx)*1.55,0.004,0.996),y:clamp(cy+(q2.y-cy)*1.50,0.004,0.996),fixed:true});
+    ringW[pts.length]=0.10;
+    pts.push({x:clamp(cx+(q2.x-cx)*1.55,0.004,0.996),y:clamp(cy+(q2.y-cy)*1.50,0.004,0.996)});
   }
   var b=[[0.004,0.004],[0.5,0.004],[0.996,0.004],[0.996,0.5],[0.996,0.996],[0.5,0.996],[0.004,0.996],[0.004,0.5]];
   for(i=0;i<b.length;i++)pts.push({x:b[i][0],y:b[i][1],fixed:true});
@@ -596,7 +755,7 @@ function buildMesh(lm){
   /* per-point data aligned with pts: falloff weight, depth z, expression weights */
   var W=[],Z=[],BR=[],SM=[],MO=[],j;
   for(i=0;i<pts.length;i++){
-    W.push(i<lm.length?weights[i]:0);
+    W.push(i<lm.length?weights[i]:(ringW[i]||0));
     Z.push(i<lm.length?(lm[i].z||0):0);
     BR.push(0);SM.push(null);MO.push(0);
   }
@@ -643,6 +802,15 @@ function buildMesh(lm){
   state.meshTris=tris;
   state.meshEyeAxis=axis;
   state.meshW=W;state.meshZ=Z;state.meshBrow=BR;state.meshSmile=SM;state.meshMouth=MO;
+  /* adjacency list of the final (subdivided) mesh — the renderer's spatial
+     smoothing pass walks this graph so neighbouring points can never be
+     pulled far apart from each other */
+  var adj=[],ai2;
+  for(ai2=0;ai2<pts.length;ai2++)adj.push([]);
+  var adjSeen={};
+  function addAdj(a3,b3){var k3=a3<b3?a3+"_"+b3:b3+"_"+a3;if(adjSeen[k3])return;adjSeen[k3]=1;adj[a3].push(b3);adj[b3].push(a3);}
+  for(ai2=0;ai2<tris.length;ai2++){var tt2=tris[ai2];addAdj(tt2[0],tt2[1]);addAdj(tt2[1],tt2[2]);addAdj(tt2[2],tt2[0]);}
+  state.meshAdj=adj;
   state.prevDest=null;state.prevDestVer=-1;
   state.meshCx=cx;state.meshCy=cy;
   state.meshVer++;
@@ -682,7 +850,7 @@ function onMeshResults(res){
   buildMesh(lm);
   deriveFromLandmarks(lm);
   layoutFace();syncEyeSliders();sampleSkin();
-  setPill("Face Mesh রেডি — ৪৭৮ পয়েন্ট + সাবডিভাইডেড নো-টিয়ার মেশ","ok");
+  setPill("Face Mesh রেডি — ৪৭৮ পয়েন্ট + স্মুথ-ফিল্ড মেশ","ok");
   setMsg(srcMsg,"অটো ডিটেকশন সফল: মুখের আসল পিক্সেলই এখন মেশ ধরে নড়বে — ব্যাকগ্রাউন্ড স্থির থাকবে, ব্লিঙ্ক হবে আসল চোখ দিয়েই।");
 }
 function detectFace(manual){
@@ -725,7 +893,7 @@ dragMarker(markR,state.eyeR);
 /* ---------- sources ---------- */
 function showSource(kind,label){
   state.source=kind;
-  if(state.meshLm){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshW=null;state.meshVer++;}
+  if(state.meshLm){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshAdj=null;state.meshW=null;state.meshVer++;}
   hudMode.textContent="সোর্স: "+label;
 }
 function setImageSrc(url){bgImg.src=url;}
@@ -734,7 +902,7 @@ function setVideoStream(stream){bgVid.removeAttribute("src");bgVid.srcObject=str
 function onMediaReady(autoDetect){
   fitStageToMedia();
   state.detectRetries=0;
-  setTimeout(function(){layoutFrame();sampleSkin();if(autoDetect)detectFace(false);},60);
+  setTimeout(function(){layoutFrame();sampleSkin();if(autoDetect&&state.autoDetect)detectFace(false);},60);
 }
 bgImg.addEventListener("load",function(){if(state.source==="sample"||state.source==="image")onMediaReady(true);});
 bgVid.addEventListener("loadeddata",function(){if(state.source==="video"||state.source==="camera")onMediaReady(true);});
@@ -970,9 +1138,15 @@ function meshDestPoints(rect){
   var pts=state.meshPts,n=pts.length,raw=new Array(n);
   var cx=rect.dx+state.meshCx*rect.dw, cy=rect.dy+state.meshCy*rect.dh;
   var Rx=Math.max(state.meshRx*rect.dw*1.10,1), Ry=Math.max(state.meshRy*rect.dh*1.15,1);
-  var yawRad=state.yaw*Math.PI/180, pitchRad=state.pitch*Math.PI/180;
+  /* soft saturation: past ~30° the warp gain eases off, so an extreme angle
+     compresses the face gently instead of stretching it until it breaks up —
+     a single front photo simply has no real pixels for a 45° side view */
+  var yawDeg=state.yaw, pitchDeg=state.pitch;
+  var yawEff=yawDeg*(1-0.22*Math.pow(Math.min(Math.abs(yawDeg)/45,1),2));
+  var pitchEff=pitchDeg*(1-0.18*Math.pow(Math.min(Math.abs(pitchDeg)/24,1),2));
+  var yawRad=yawEff*Math.PI/180, pitchRad=pitchEff*Math.PI/180;
   var sinY=Math.sin(yawRad), sinP=Math.sin(pitchRad);
-  var maxDisp=rect.dw*0.13;
+  var maxDisp=rect.dw*0.105;
   var b=state.blink, axis=state.meshEyeAxis, weights=state.meshW, Z=state.meshZ;
   var BR=state.meshBrow, SM=state.meshSmile, MO=state.meshMouth;
   var browV=state.brow/50, smileV=state.smile/100, mouthV=state.mouth/100;
@@ -1001,12 +1175,34 @@ function meshDestPoints(rect){
     /* cylindrical pitch (nod) */
     var v=clamp((by-cy)/Ry,-1,1);
     var wy=cy+Ry*Math.sin(Math.asin(v)+pitchRad*0.60)+sinP*(-z)*rect.dh*0.18;
-    var dx=(wx-bx)*w, dy=(wy-by)*w;
+    var dx=(wx-bx)*w*state.warpStrength, dy=(wy-by)*w*state.warpStrength;
     /* expression offsets ride along at full strength inside the face */
     dx+=(bx-sx)*Math.max(w,0.25); dy+=(by-sy)*Math.max(w,0.25);
     var len=Math.sqrt(dx*dx+dy*dy);
     if(len>maxDisp){dx*=maxDisp/len;dy*=maxDisp/len;}
     raw[i]={x:sx+dx,y:sy+dy};
+  }
+  /* SPATIAL SMOOTHING of the displacement field (the anti-smear core of v12):
+     every point's movement is blended with the average movement of its mesh
+     neighbours, twice over. No point can shoot away from its neighbours, so
+     triangles shear gently and evenly instead of one row stretching into the
+     dark torn wedges that appeared at the jaw and neck in the v11 screenshots. */
+  var adj=state.meshAdj;
+  if(adj&&adj.length===n){
+    var disp=new Array(n),k2;
+    for(k2=0;k2<n;k2++)disp[k2]={x:raw[k2].x-(rect.dx+pts[k2].x*rect.dw),y:raw[k2].y-(rect.dy+pts[k2].y*rect.dh)};
+    for(var iter=0;iter<state.smoothPasses;iter++){
+      var nd=new Array(n);
+      for(k2=0;k2<n;k2++){
+        if(pts[k2].fixed){nd[k2]=disp[k2];continue;}
+        var nb=adj[k2],avx=0,avy=0;
+        for(var q3=0;q3<nb.length;q3++){avx+=disp[nb[q3]].x;avy+=disp[nb[q3]].y;}
+        var m3=nb.length||1;
+        nd[k2]={x:disp[k2].x*0.55+(avx/m3)*0.45,y:disp[k2].y*0.55+(avy/m3)*0.45};
+      }
+      disp=nd;
+    }
+    for(k2=0;k2<n;k2++)raw[k2]={x:rect.dx+pts[k2].x*rect.dw+disp[k2].x,y:rect.dy+pts[k2].y*rect.dh};
   }
   /* temporal destination smoothing: each frame the mesh glides a fraction of the
      way to its new shape instead of jumping — micro-jitter and step-tearing are
@@ -1087,6 +1283,14 @@ function drawMeshWarp(ctx,W,H,rect){
     ctx.drawImage(tCan,0,0);
     ctx.restore();
   }
+  /* developer wireframe overlay: stroke every destination triangle */
+  if(state.wireframe){
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    ctx.strokeStyle="rgba(47,211,166,0.35)";ctx.lineWidth=0.6;
+    ctx.beginPath();
+    for(var wt=0;wt<tris.length;wt++){var wtr=tris[wt];var wd0=dest[wtr[0]],wd1=dest[wtr[1]],wd2=dest[wtr[2]];ctx.moveTo(wd0.x,wd0.y);ctx.lineTo(wd1.x,wd1.y);ctx.lineTo(wd2.x,wd2.y);ctx.closePath();}
+    ctx.stroke();ctx.restore();
+  }
   /* face-detail pass: a low-alpha contrast/saturation re-draw of the just-warped
      frame sharpens eyes, brows, nose and lips without inventing any new pixels */
   if(state.detail>0.02&&ctx.canvas){
@@ -1114,9 +1318,9 @@ function drawMeshWarp(ctx,W,H,rect){
     hctx.globalCompositeOperation="source-over";
     var tt=clamp(state.yaw/45,-1,1), tp2=clamp(state.pitch/24,-1,1);
     var gr=hctx.createLinearGradient(scx-srx,0,scx+srx,0);
-    gr.addColorStop(0,"rgba(12,7,4,"+(Math.max(0,-tt)*0.22*r).toFixed(3)+")");
+    gr.addColorStop(0,"rgba(12,7,4,"+(Math.max(0,-tt)*0.15*r).toFixed(3)+")");
     gr.addColorStop(0.55,"rgba(0,0,0,0)");
-    gr.addColorStop(1,"rgba(12,7,4,"+(Math.max(0,tt)*0.22*r).toFixed(3)+")");
+    gr.addColorStop(1,"rgba(12,7,4,"+(Math.max(0,tt)*0.15*r).toFixed(3)+")");
     hctx.fillStyle=gr;
     hctx.fillRect(scx-srx*1.3,scy-sry*1.3,srx*2.6,sry*2.6);
     if(tp2>0.05){
@@ -1268,9 +1472,12 @@ function steppedTarget(steps,phase){
 }
 
 /* ---------- animation loop: spring-smooth state, then one canvas render ---------- */
-var lastT=performance.now(),hudTimer=0,sampleTimer=0,renderKey="";
+var lastT=performance.now(),hudTimer=0,sampleTimer=0,renderKey="",fpsFrames=0,fpsTimer=performance.now(),devOvTimer=0;
 function loop(now){
   var dt=Math.min(50,now-lastT);lastT=now;
+  fpsFrames++;
+  if(now-fpsTimer>=1000){state.fps=Math.round(fpsFrames*1000/(now-fpsTimer));fpsFrames=0;fpsTimer=now;}
+  if(state.devOverlay&&now-devOvTimer>250){devOvTimer=now;var dov=$("devOverlay");if(dov)dov.textContent="FPS "+state.fps+"  •  render "+state.renderMs.toFixed(1)+"ms\npts "+(state.meshPts?state.meshPts.length:0)+"  •  tris "+(state.meshTris?state.meshTris.length:0)+"\nyaw "+Math.round(state.yaw)+"°  •  pitch "+Math.round(state.pitch)+"°  •  blink "+state.blink.toFixed(2);}
   var dtS=Math.max(dt,1)/1000;
   kycTick(now);
   if(state.liveAuto||state.autoLR||state.autoSeq){
@@ -1305,7 +1512,7 @@ function loop(now){
   /* skip the redraw when nothing changed — a still photo costs zero frames */
   var key=state.yaw.toFixed(2)+"|"+state.pitch.toFixed(2)+"|"+state.blink.toFixed(3)+"|"+state.meshVer+"|"+canvas.width+"x"+canvas.height+"|"+state.realism.toFixed(2)+"|"+state.brow+"|"+state.smile+"|"+state.mouth+"|"+state.detail.toFixed(2)+"|"+state.smoothAmt.toFixed(2)+(state.destSettled===false?("|"+now):"");
   var liveSrc=(state.source==="video"||state.source==="camera");
-  if(liveSrc||key!==renderKey){renderKey=key;drawScene(sctx,canvas.width,canvas.height,{dx:0,dy:0,dw:canvas.width,dh:canvas.height});}
+  if(liveSrc||key!==renderKey||state.wireframe){renderKey=key;var rt0=performance.now();drawScene(sctx,canvas.width,canvas.height,{dx:0,dy:0,dw:canvas.width,dh:canvas.height});state.renderMs=state.renderMs*0.8+(performance.now()-rt0)*0.2;}
   if(now-hudTimer>120){hudTimer=now;hudAngle.textContent="মুখের কোণ: "+Math.round(state.yaw)+"°";hudBlink.textContent=state.blink>0.55?"চোখ: বন্ধ (Blink)":"চোখ: খোলা";}
   if(liveSrc&&now-sampleTimer>1800){sampleTimer=now;sampleSkin();}
   /* keep the mesh tracked to the moving face on video / camera */
@@ -1353,7 +1560,7 @@ $("exportBtn").addEventListener("click",function(){
    repo and publish a new release with the new APK — every installed
    copy will offer the update on its own. Fails silently offline.
    ================================================================ */
-var APP_VERSION="11.0.0";
+var APP_VERSION="13.0.0";
 var UPDATE_JSON_URL="https://raw.githubusercontent.com/mehebubhasanshimul/face-move-blink-test-app/main/version.json";
 var RELEASE_API_URL="https://api.github.com/repos/mehebubhasanshimul/face-move-blink-test-app/releases/latest";
 var APK_URL="https://github.com/mehebubhasanshimul/face-move-blink-test-app/releases/latest/download/app-debug.apk";
@@ -1396,8 +1603,146 @@ function checkUpdate(manual){
 $("updCheckBtn").addEventListener("click",function(){checkUpdate(true);});
 $("ubClose").addEventListener("click",function(){$("updateBanner").classList.remove("show");});
 $("updDlBtn").href=APK_URL;
-$("curVer").textContent="v"+APP_VERSION+" (FINAL)";
+$("curVer").textContent="v"+APP_VERSION;
 setTimeout(function(){checkUpdate(false);},1800);
+
+/* ================================================================
+   SETTINGS + DEVELOPER OPTIONS (v13) — every control below is wired
+   to the live renderer/state above; nothing here is decorative.
+   ================================================================ */
+var devLogEl=$("devLog");
+function devLog(msg){
+  if(!devLogEl)return;
+  var t=new Date();
+  var hh=String(t.getHours()).padStart(2,"0"),mm=String(t.getMinutes()).padStart(2,"0"),ss=String(t.getSeconds()).padStart(2,"0");
+  devLogEl.textContent+="["+hh+":"+mm+":"+ss+"] "+msg+"\n";
+  devLogEl.scrollTop=devLogEl.scrollHeight;
+}
+devLog("FaceMove Pro v"+APP_VERSION+" চালু হয়েছে — ডেভলপার মোড রেডি।");
+devLog("সোর্স: "+state.source+" • ক্যানভাস: "+canvas.width+"×"+canvas.height);
+
+function gotoSettings(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-tab")==="settings");});
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("active",p.getAttribute("data-panel")==="settings");});
+  document.querySelector(".wrap").scrollTop=0;
+}
+$("hdrSettingsBtn").addEventListener("click",gotoSettings);
+$("hdrUpdateBtn").addEventListener("click",function(){
+  gotoSettings();
+  setMsg($("setUpdMsg"),"আপডেট খোঁজা হচ্ছে…");
+  checkUpdate(true);
+  setTimeout(function(){var m=$("updMsg").textContent;if(m)setMsg($("setUpdMsg"),m);},2600);
+});
+$("setUpdCheckBtn").addEventListener("click",function(){
+  setMsg($("setUpdMsg"),"আপডেট খোঁজা হচ্ছে…");
+  checkUpdate(true);
+  setTimeout(function(){var m=$("updMsg").textContent;if(m)setMsg($("setUpdMsg"),m);},2600);
+});
+$("setUpdDlBtn").href=APK_URL;
+$("setVer").textContent="v"+APP_VERSION;
+$("stVer").textContent="v"+APP_VERSION;
+$("aboutVer").textContent="v"+APP_VERSION;
+
+/* theme segmented control — syncs with the app-bar theme button */
+function syncThemeSeg(){
+  var t=document.documentElement.getAttribute("data-theme");
+  document.querySelectorAll("#themeSeg button").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-theme-val")===(t||"system"));
+  });
+}
+document.querySelectorAll("#themeSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-theme-val");
+    if(v==="system")document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme",v);
+    applyThemeIcon();syncThemeSeg();
+    devLog("থিম বদলানো হয়েছে: "+v);
+  });
+});
+themeBtn.addEventListener("click",syncThemeSeg);
+syncThemeSeg();
+
+/* preview quality — drives the canvas resolution cap in layoutFrame */
+document.querySelectorAll("#qualitySeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#qualitySeg button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    state.quality=b.getAttribute("data-q");
+    state.qualityCap=state.quality==="high"?1150:(state.quality==="medium"?850:600);
+    state.prevDest=null;renderKey="";
+    layoutFrame();
+    devLog("প্রিভিউ কোয়ালিটি: "+state.quality+" (ক্যাপ "+state.qualityCap+"px)");
+  });
+});
+
+/* generic settings toggle helper */
+function bindToggle(id,initial,fn){
+  var b=$(id);if(!b)return;
+  b.setAttribute("aria-pressed",String(initial));
+  b.textContent=initial?"চালু":"বন্ধ";
+  b.addEventListener("click",function(){
+    var on=b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",String(on));
+    b.textContent=on?"চালু":"বন্ধ";
+    fn(on);
+  });
+}
+bindToggle("tglAutoDetect",true,function(on){state.autoDetect=on;devLog("অটো ফেস ডিটেকশন: "+(on?"চালু":"বন্ধ"));if(on&&!state.meshLm)detectFace(false);});
+bindToggle("tglHud",true,function(on){state.showHud=on;var h=document.querySelector(".hud");if(h)h.style.display=on?"flex":"none";devLog("HUD: "+(on?"চালু":"বন্ধ"));});
+bindToggle("tglAutoBlink",false,function(on){
+  var ab=$("autoBlinkBtn");
+  if(ab&&state.autoBlink!==on)ab.click();
+  devLog("অটো ব্লিঙ্ক ডিফল্ট: "+(on?"চালু":"বন্ধ"));
+});
+bindToggle("tglDevOverlay",false,function(on){state.devOverlay=on;$("devOverlay").classList.toggle("show",on);devLog("ডিবাগ ওভারলে: "+(on?"চালু":"বন্ধ"));});
+bindToggle("tglWireframe",false,function(on){state.wireframe=on;renderKey="";devLog("মেশ ওয়্যারফ্রেম: "+(on?"চালু":"বন্ধ"));});
+
+$("warpStrength").addEventListener("input",function(e){state.warpStrength=parseFloat(e.target.value)/100;$("warpStrengthOut").textContent=e.target.value+"%";state.prevDest=null;});
+$("smoothPass").addEventListener("input",function(e){state.smoothPasses=parseInt(e.target.value,10);$("smoothPassOut").textContent=e.target.value;state.prevDest=null;});
+
+/* developer stats — refreshed live */
+setInterval(function(){
+  $("stPts").textContent=state.meshPts?state.meshPts.length:"—";
+  $("stTris").textContent=state.meshTris?state.meshTris.length:"—";
+  $("stFps").textContent=state.fps||"—";
+  $("stCanvas").textContent=canvas.width+"×"+canvas.height;
+  $("stSrc").textContent=hudMode.textContent.replace("সোর্স: ","");
+},800);
+
+/* developer tools */
+$("devRedetectBtn").addEventListener("click",function(){devLog("ফোর্স রি-ডিটেক্ট চালানো হলো।");state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshVer++;detectFace(true);});
+$("devClearMeshBtn").addEventListener("click",function(){state.meshLm=null;state.meshPts=null;state.meshTris=null;state.meshAdj=null;state.meshW=null;state.prevDest=null;state.meshVer++;setPill("মেশ মোছা হয়েছে — ফলব্যাক মোড","warn");devLog("মেশ মোছা হয়েছে — এখন ফলব্যাক স্লাইস-ওয়ার্প চলবে।");});
+$("devBlinkTestBtn").addEventListener("click",function(){devLog("ব্লিঙ্ক টেস্ট ×৩ শুরু।");var n=0;var iv=setInterval(function(){startBlink(performance.now());n++;if(n>=3)clearInterval(iv);},750);});
+$("devLogClearBtn").addEventListener("click",function(){devLogEl.textContent="";devLog("লগ মোছা হয়েছে।");});
+$("devInfoBtn").addEventListener("click",function(){
+  var info={app:"FaceMove Pro",version:APP_VERSION,package:"com.cyberteamhelp.facemovepro",developer:"MEHEBUB HASAN SHIMUL",
+    source:state.source,meshPoints:state.meshPts?state.meshPts.length:0,triangles:state.meshTris?state.meshTris.length:0,
+    canvas:canvas.width+"x"+canvas.height,fps:state.fps,renderMs:+state.renderMs.toFixed(2),
+    settings:{quality:state.quality,autoDetect:state.autoDetect,warpStrength:state.warpStrength,smoothPasses:state.smoothPasses,maxYaw:state.maxYaw,smoothAmt:state.smoothAmt,realism:state.realism,detail:state.detail},
+    userAgent:navigator.userAgent,exportedAt:new Date().toISOString()};
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(info,null,2)],{type:"application/json"}));
+  a.download="facemove-debug-v"+APP_VERSION+".json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  devLog("ডিবাগ তথ্য ডাউনলোড হয়েছে।");
+});
+
+/* reset everything to defaults */
+$("resetAllBtn").addEventListener("click",function(){
+  stopAllAuto();stopKyc(true);
+  manualYaw(0);manualPitch(0);
+  state.maxYaw=34;$("maxYaw").value=34;$("maxYawOut").textContent="34°";
+  state.speed=6;$("speed").value=6;$("speedOut").textContent="6";
+  state.realism=0.7;$("realism").value=70;$("realismOut").textContent="70%";
+  state.smoothAmt=0.65;$("smoothAmt").value=65;$("smoothAmtOut").textContent="65%";
+  state.detail=0.6;$("detailAmt").value=60;$("detailAmtOut").textContent="60%";
+  state.warpStrength=1;$("warpStrength").value=100;$("warpStrengthOut").textContent="100%";
+  state.smoothPasses=2;$("smoothPass").value=2;$("smoothPassOut").textContent="2";
+  state.brow=0;state.smile=0;state.mouth=0;$("exprResetBtn").click();
+  state.prevDest=null;renderKey="";
+  devLog("সব সেটিংস ও কন্ট্রোল ডিফল্টে রিসেট করা হয়েছে।");
+  setMsg($("setUpdMsg"),"সবকিছু ডিফল্ট সেটিংসে রিসেট হয়েছে।");
+});
 })();
 </script>
 </body>
