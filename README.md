@@ -1,6 +1,6 @@
 # FaceMove Pro
 
-Professional Face Move & Blink Test app by **CYBER TEAM HELP**.
+Professional Face Move & Blink Test app by ****.
 
 Developer: **MEHEBUB HASAN SHIMUL**
 
