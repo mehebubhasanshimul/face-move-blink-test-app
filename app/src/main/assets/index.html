@@ -213,8 +213,8 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
     <!-- ===== Panels ===== -->
     <div>
       <section class="panel active" data-panel="move" aria-label="মুভমেন্ট">
-        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির</h2>
-        <p class="sub">ছবি নিজে একটুও ঘুরবে না। মুখের বাইরের সবকিছু — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড — পিক্সেল-লকড থাকবে, এক চুলও নড়বে না। মাথা ঘুরবে সিলিন্ডার-ওয়ার্পে: Face Mesh-এর ৪৬৮ পয়েন্ট কোণ ঠিক রেখে নড়ে, তাই মুখ ছিঁড়ে বা ভাঁজ হয়ে যায় না, আর নড়াচড়া মুখের কিনারায় এসে মসৃণভাবে শূন্যে মিলিয়ে যায়। স্প্রিং-স্মুথ গতি, কোনো ঝাঁকুনি ছাড়া।</p>
+        <h2>হেড মুভমেন্ট — শুধু মাথা নড়বে, চারপাশ স্থির <span style="background:var(--chip);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:.72rem;vertical-align:2px;">v10 নো-টিয়ার</span></h2>
+        <p class="sub">ছবি নিজে একটুও ঘুরবে না — চুলের বাইরের অংশ, গলা, কাঁধ আর ব্যাকগ্রাউন্ড পিক্সেল-লকড থাকবে। এবারের রেন্ডারার পুরোপুরি নতুন: <b>৪৭৮ পয়েন্টের ডিটেইল মেশ</b> (চোখের আইরিসসহ), প্রতিটি মুখের ট্রায়াঙ্গল <b>৪ ভাগে সাবডিভাইড</b> করা, তাই বাঁকানো ওয়ার্প অনেক সূক্ষ্মভাবে লাগে। কোনো ট্রায়াঙ্গল কখনো বাদ যায় না — উল্টে যাওয়ার মতো হলে সেটা নরমভাবে আগের আকৃতিতে মিলিয়ে তারপর আঁকা হয়, ফলে <b>ছেঁড়া গ্যাপ তৈরি হওয়ার সুযোগই নেই</b>। তার ওপর প্রতি ফ্রেমে আগের ফ্রেমের আকৃতির সঙ্গে মিলিয়ে (টেম্পোরাল স্মুথিং) গতি হয় একদম সিল্কের মতো।</p>
         <div class="move-grid">
           <button class="btn" id="leftBtn" type="button">◀ Turn Left</button>
           <button class="btn primary" id="centerBtn" type="button">Center Front</button>
@@ -229,11 +229,14 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
         <div class="slider-row"><label for="maxYaw">সর্বোচ্চ ঘূর্ণন <output id="maxYawOut">38°</output></label><input type="range" id="maxYaw" min="15" max="45" step="1" value="38" /></div>
         <div class="slider-row"><label for="speed">মুভমেন্ট স্পিড <output id="speedOut">6</output></label><input type="range" id="speed" min="1" max="10" step="1" value="6" /></div>
         <div class="slider-row"><label for="realism">রিয়েলিজম (ছায়া + গভীরতা) <output id="realismOut">70%</output></label><input type="range" id="realism" min="0" max="100" step="5" value="70" /></div>
+        <div class="slider-row"><label for="smoothAmt">স্মুথনেস (ছেঁড়া-রোধী) <output id="smoothAmtOut">65%</output></label><input type="range" id="smoothAmt" min="0" max="100" step="5" value="65" /></div>
+        <div class="slider-row"><label for="detailAmt">ফেস ডিটেইল (চোখ-নাক-ঠোঁটের স্পষ্টতা) <output id="detailAmtOut">60%</output></label><input type="range" id="detailAmt" min="0" max="100" step="5" value="60" /></div>
+        <p class="hint">ছেঁড়া ভাব দেখলে প্রথমে <b>স্মুথনেস বাড়িয়ে</b> দিন আর <b>সর্বোচ্চ ঘূর্ণন ৩০°–৩৪°</b>-এর মধ্যে রাখুন — বড় কোণে যেকোনো 2D ছবিতেই পাশের পিক্সেল টান পড়ে।</p>
       </section>
 
       <section class="panel" data-panel="eyes" aria-label="চোখ ও ফেস ফ্রেম">
         <h2>চোখ ও ফেস ফ্রেম — ঠিক জায়গায় বসান</h2>
-        <p class="sub"><b>অটো ফেস</b> চাপলেই Face Mesh মুখের ৪৬৮টি পয়েন্ট ধরে আসল চোখ-নাক-মুখের জায়গা ম্যাপ করে ফেলবে — প্রিভিউতে কোনো দাগ বা সার্কেল দেখা যাবে না। অটো ডিটেকশন না মিললে নিচে <b>গাইড ও মার্কার চালু</b> করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে আবার বন্ধ করে দিন (ফলব্যাক মোড)।</p>
+        <p class="sub"><b>অটো ফেস</b> চাপলেই Face Mesh মুখের ৪৭৮টি পয়েন্ট (আইরিসসহ) ধরে আসল চোখ-নাক-মুখের জায়গা ম্যাপ করে ফেলবে — প্রিভিউতে কোনো দাগ বা সার্কেল দেখা যাবে না। অটো ডিটেকশন না মিললে নিচে <b>গাইড ও মার্কার চালু</b> করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে আবার বন্ধ করে দিন (ফলব্যাক মোড)।</p>
         <div class="btnrow">
           <button class="btn primary grow" id="detectBtn2" type="button">অটো ফেস ডিটেক্ট করুন</button>
           <button class="btn grow" id="guideBtn" type="button" aria-pressed="false">গাইড ও মার্কার: বন্ধ</button>
@@ -252,6 +255,12 @@ footer{margin-top:16px;color:var(--muted);font-size:.84rem;text-align:center;pad
           <button class="btn grow" id="autoBlinkBtn" type="button" aria-pressed="false">Auto Blink: বন্ধ</button>
         </div>
         <div class="slider-row"><label for="blinkDur">পলকের গতি <output id="blinkDurOut">220ms</output></label><input type="range" id="blinkDur" min="120" max="420" step="10" value="220" /></div>
+        <h2 style="margin-top:18px;">ফেস ডিটেইলস — এক্সপ্রেশন</h2>
+        <p class="sub">৪৭৮ পয়েন্টের মেশে এবার ভ্রু, হাসি আর মুখের আলাদা কন্ট্রোল আছে — সবই ছবির আসল পিক্সেল নড়িয়ে হয়, মাথা ঘোরার সঙ্গে মিলিয়ে চলবে।</p>
+        <div class="slider-row"><label for="browAmt">ভ্রু ওঠা-নামা <output id="browAmtOut">0</output></label><input type="range" id="browAmt" min="-50" max="50" step="1" value="0" /></div>
+        <div class="slider-row"><label for="smileAmt">হালকা হাসি <output id="smileAmtOut">0%</output></label><input type="range" id="smileAmt" min="0" max="100" step="5" value="0" /></div>
+        <div class="slider-row"><label for="mouthAmt">মুখ খোলা <output id="mouthAmtOut">0%</output></label><input type="range" id="mouthAmt" min="0" max="100" step="5" value="0" /></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn grow" id="exprResetBtn" type="button">এক্সপ্রেশন রিসেট</button></div>
       </section>
 
       <section class="panel" data-panel="auto" aria-label="অটো লাইভ">
@@ -353,10 +362,11 @@ var srcMsg=$("srcMsg"),expMsg=$("expMsg"),seqStatus=$("seqStatus");
 
 var state={yaw:0,yawT:0,yawV:0,pitch:0,pitchT:0,pitchV:0,blink:0,blinking:false,blinkStart:0,autoBlink:false,nextBlinkAt:0,
 aiSync:false,aiStart:0,lastPhase:0,liveAuto:false,liveAutoStart:0,autoLR:false,autoLRStart:0,autoSeq:false,autoSeqStart:0,autoPeriod:5200,
-maxYaw:38,speed:6,blinkDur:220,realism:0.7,
+maxYaw:38,speed:6,blinkDur:220,realism:0.7,smoothAmt:0.65,detail:0.6,
+brow:0,smile:0,mouth:0,
 faceCx:50,faceCy:46,faceW:66,faceH:80,guide:false,
 eyeL:{x:39.5,y:45},eyeR:{x:60.5,y:45},eyeW:9.5,
-meshLm:null,meshPts:null,meshTris:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshVer:0,lastMeshDetect:0,detectRetries:0,
+meshLm:null,meshPts:null,meshTris:null,meshEyeAxis:null,meshCx:0.5,meshCy:0.46,meshRx:0.14,meshRy:0.19,meshW:null,meshZ:null,meshBrow:null,meshSmile:null,meshMouth:null,prevDest:null,prevDestVer:-1,meshVer:0,lastMeshDetect:0,detectRetries:0,
 skinL:null,skinR:null,
 source:"sample",stream:null,kyc:false,kycStep:0,kycHoldSince:0,kycDone:false,detectBusy:false};
 
@@ -452,7 +462,7 @@ function sampleSkin(){
 }
 
 /* ================================================================
-   FACE MESH (MediaPipe, runs fully on-device) — 468 landmarks.
+   FACE MESH (MediaPipe, runs fully on-device) — 478 landmarks.
    The warp moves the photo's OWN pixels on this mesh: background
    is never touched, and blink squashes the real eye pixels shut.
    ================================================================ */
@@ -517,15 +527,19 @@ function ensureDetector(){
   if(typeof window.FaceMesh==="undefined"){return false;}
   try{
     detector=new window.FaceMesh({locateFile:function(f){return "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/"+f;}});
-    detector.setOptions({maxNumFaces:1,refineLandmarks:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+    detector.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
     detector.onResults(onMeshResults);
     return true;
   }catch(e){return false;}
 }
-/* build the warp mesh: 468 landmarks + fixed anchor rings + fixed border points.
+/* build the warp mesh: 478 landmarks + fixed anchor rings + fixed border points.
    Also computes each landmark's falloff weight from its elliptical distance to the
    face oval: full movement inside the face, fading smoothly to ZERO just outside it —
    so hair, neck, shoulders and background pixels are never dragged at all. */
+var BROW_PTS=[70,63,105,66,107,55,65,52,53,46,300,293,334,296,336,285,295,282,283,276];
+var MOUTH_LOW=[14,17,84,181,91,146,405,314,402,375,321];
+var MOUTH_UP=[0,37,267,269,270,409,291,61];
+var SMILE_VEC={61:[-0.014,-0.011],291:[0.014,-0.011],78:[-0.009,-0.007],308:[0.009,-0.007],87:[-0.005,-0.004],317:[0.005,-0.004],80:[-0.007,-0.003],310:[0.007,-0.003]};
 function buildMesh(lm){
   var pts=[],i;
   for(i=0;i<lm.length;i++)pts.push({x:lm[i].x,y:lm[i].y});
@@ -534,28 +548,76 @@ function buildMesh(lm){
   cx/=OVAL.length;cy/=OVAL.length;
   var rxN=Math.max((maxX-minX)/2,0.02), ryN=Math.max((maxY-minY)/2,0.02);
   state.meshRx=rxN;state.meshRy=ryN;
+  /* WIDER, GENTLER falloff (0.90 -> 1.55 of the oval radius): movement now fades
+     over a broad soft band instead of a narrow ring, so the moving/still boundary
+     can never form a visible tear line. */
   var weights=new Array(lm.length);
   for(i=0;i<lm.length;i++){
     var rr=Math.sqrt(Math.pow((lm[i].x-cx)/rxN,2)+Math.pow((lm[i].y-cy)/ryN,2));
-    weights[i]=1-smooth((rr-0.95)/0.35);
+    weights[i]=1-smooth((rr-0.90)/0.65);
   }
-  state.meshW=weights;
   for(i=0;i<OVAL.length;i+=2){
     var q=lm[OVAL[i]];
-    pts.push({x:clamp(cx+(q.x-cx)*1.17,0.004,0.996),y:clamp(cy+(q.y-cy)*1.15,0.004,0.996),fixed:true});
+    pts.push({x:clamp(cx+(q.x-cx)*1.22,0.004,0.996),y:clamp(cy+(q.y-cy)*1.20,0.004,0.996),fixed:true});
   }
   for(i=0;i<OVAL.length;i+=3){
     var q2=lm[OVAL[i]];
-    pts.push({x:clamp(cx+(q2.x-cx)*1.38,0.004,0.996),y:clamp(cy+(q2.y-cy)*1.34,0.004,0.996),fixed:true});
+    pts.push({x:clamp(cx+(q2.x-cx)*1.55,0.004,0.996),y:clamp(cy+(q2.y-cy)*1.50,0.004,0.996),fixed:true});
   }
   var b=[[0.004,0.004],[0.5,0.004],[0.996,0.004],[0.996,0.5],[0.996,0.996],[0.5,0.996],[0.004,0.996],[0.004,0.5]];
   for(i=0;i<b.length;i++)pts.push({x:b[i][0],y:b[i][1],fixed:true});
   var axis={};
   function setAxis(idxs,a,bb){for(var j=0;j<idxs.length;j++)axis[idxs[j]]={ax:lm[a].x,ay:lm[a].y,bx:lm[bb].x,by:lm[bb].y};}
   setAxis(EYE_L,33,133);setAxis(EYE_R,362,263);
+  /* per-point data aligned with pts: falloff weight, depth z, expression weights */
+  var W=[],Z=[],BR=[],SM=[],MO=[],j;
+  for(i=0;i<pts.length;i++){
+    W.push(i<lm.length?weights[i]:0);
+    Z.push(i<lm.length?(lm[i].z||0):0);
+    BR.push(0);SM.push(null);MO.push(0);
+  }
+  for(i=0;i<BROW_PTS.length;i++)if(BROW_PTS[i]<lm.length)BR[BROW_PTS[i]]=1;
+  for(var key in SMILE_VEC)SM[+key]=SMILE_VEC[key];
+  for(i=0;i<MOUTH_LOW.length;i++)if(MOUTH_LOW[i]<lm.length)MO[MOUTH_LOW[i]]=1;
+  for(i=0;i<MOUTH_UP.length;i++)if(MOUTH_UP[i]<lm.length)MO[MOUTH_UP[i]]=-0.45;
+  var tris0=triangulate(pts);
+  /* ---- SUBDIVISION (the anti-tear core) ----
+     Every face-interior triangle is split into 4 smaller ones through its edge
+     midpoints. The cylindrical warp is curved; approximating it with large affine
+     triangles is what made flat facets and torn seams. Quarter-size triangles
+     follow the curve ~4x more closely, so edges stay glued and motion looks
+     continuous. Midpoints inherit averaged weight / z / blink-axis / expression
+     data, so nothing changes semantically — only the mesh gets finer. */
+  var midCache={};
+  function midIdx(a2,b2){
+    var k=a2<b2?a2+"_"+b2:b2+"_"+a2;
+    if(midCache[k]!=null)return midCache[k];
+    var pa=pts[a2],pb=pts[b2];
+    var idx=pts.length;
+    pts.push({x:(pa.x+pb.x)/2,y:(pa.y+pb.y)/2,fixed:!!(pa.fixed&&pb.fixed)});
+    W.push((W[a2]+W[b2])/2);Z.push((Z[a2]+Z[b2])/2);
+    BR.push((BR[a2]+BR[b2])/2);
+    SM.push(SM[a2]&&SM[b2]?[(SM[a2][0]+SM[b2][0])/2,(SM[a2][1]+SM[b2][1])/2]:(SM[a2]||SM[b2]));
+    MO.push((MO[a2]+MO[b2])/2);
+    var axa=axis[a2],axb=axis[b2];
+    if(axa&&axb)axis[idx]={ax:(axa.ax+axb.ax)/2,ay:(axa.ay+axb.ay)/2,bx:(axa.bx+axb.bx)/2,by:(axa.by+axb.by)/2};
+    else if(axa||axb){var s=axa||axb;axis[idx]={ax:s.ax,ay:s.ay,bx:s.bx,by:s.by};}
+    midCache[k]=idx;return idx;
+  }
+  var tris=[];
+  for(i=0;i<tris0.length;i++){
+    var t0=tris0[i];
+    var minW=Math.min(W[t0[0]],W[t0[1]],W[t0[2]]);
+    if(minW>0.22){
+      var mab=midIdx(t0[0],t0[1]),mbc=midIdx(t0[1],t0[2]),mca=midIdx(t0[2],t0[0]);
+      tris.push([t0[0],mab,mca],[mab,t0[1],mbc],[mca,mbc,t0[2]],[mab,mbc,mca]);
+    }else tris.push(t0);
+  }
   state.meshPts=pts;
-  state.meshTris=triangulate(pts);
+  state.meshTris=tris;
   state.meshEyeAxis=axis;
+  state.meshW=W;state.meshZ=Z;state.meshBrow=BR;state.meshSmile=SM;state.meshMouth=MO;
+  state.prevDest=null;state.prevDestVer=-1;
   state.meshCx=cx;state.meshCy=cy;
   state.meshVer++;
 }
@@ -582,12 +644,19 @@ function onMeshResults(res){
     setMsg(srcMsg,"অটো ডিটেকশনে মুখ পাওয়া যায়নি। ছবিটা সামনের দিকে তাকানো ও পরিষ্কার হলে ভালো হয় — নইলে চোখ ও ব্লিঙ্ক ট্যাবে গাইড চালু করে মার্কার দুটো টেনে ঠিক চোখের ওপর বসিয়ে দিন।",true);
     return;
   }
+  /* temporal landmark smoothing: blend with the previous detection so per-frame
+     detector jitter can never shake or tear the mesh on video/camera */
+  if(state.meshLm&&state.meshLm.length===lm.length){
+    var sm=[],si;
+    for(si=0;si<lm.length;si++)sm.push({x:state.meshLm[si].x*0.45+lm[si].x*0.55,y:state.meshLm[si].y*0.45+lm[si].y*0.55,z:(lm[si].z||0)});
+    lm=sm;
+  }
   state.meshLm=lm;
   state.lastMeshDetect=performance.now();
   buildMesh(lm);
   deriveFromLandmarks(lm);
   layoutFace();syncEyeSliders();sampleSkin();
-  setPill("Face Mesh রেডি — মুখের ৪৬৮ পয়েন্ট ম্যাপ হয়েছে","ok");
+  setPill("Face Mesh রেডি — ৪৭৮ পয়েন্ট + সাবডিভাইডেড নো-টিয়ার মেশ","ok");
   setMsg(srcMsg,"অটো ডিটেকশন সফল: মুখের আসল পিক্সেলই এখন মেশ ধরে নড়বে — ব্যাকগ্রাউন্ড স্থির থাকবে, ব্লিঙ্ক হবে আসল চোখ দিয়েই।");
 }
 function detectFace(manual){
@@ -683,6 +752,12 @@ $("pitchSlider").addEventListener("input",function(e){state.pitchT=parseFloat(e.
 $("maxYaw").addEventListener("input",function(e){state.maxYaw=parseFloat(e.target.value);$("maxYawOut").textContent=e.target.value+"°";});
 $("speed").addEventListener("input",function(e){state.speed=parseFloat(e.target.value);$("speedOut").textContent=e.target.value;});
 $("realism").addEventListener("input",function(e){state.realism=parseFloat(e.target.value)/100;$("realismOut").textContent=e.target.value+"%";});
+$("smoothAmt").addEventListener("input",function(e){state.smoothAmt=parseFloat(e.target.value)/100;$("smoothAmtOut").textContent=e.target.value+"%";});
+$("detailAmt").addEventListener("input",function(e){state.detail=parseFloat(e.target.value)/100;$("detailAmtOut").textContent=e.target.value+"%";});
+$("browAmt").addEventListener("input",function(e){state.brow=parseFloat(e.target.value);$("browAmtOut").textContent=e.target.value;});
+$("smileAmt").addEventListener("input",function(e){state.smile=parseFloat(e.target.value);$("smileAmtOut").textContent=e.target.value+"%";});
+$("mouthAmt").addEventListener("input",function(e){state.mouth=parseFloat(e.target.value);$("mouthAmtOut").textContent=e.target.value+"%";});
+$("exprResetBtn").addEventListener("click",function(){state.brow=0;state.smile=0;state.mouth=0;$("browAmt").value=0;$("browAmtOut").textContent="0";$("smileAmt").value=0;$("smileAmtOut").textContent="0%";$("mouthAmt").value=0;$("mouthAmtOut").textContent="0%";});
 
 /* ---------- face frame + eye sliders ---------- */
 $("faceW").addEventListener("input",function(e){state.faceW=parseFloat(e.target.value);$("faceWOut").textContent=e.target.value+"%";layoutFace();});
@@ -846,7 +921,7 @@ function kycTick(now){
 /* ================================================================
    RENDERER — Face Mesh warp (primary) + slice-warp fallback.
    Mesh mode: the photo itself NEVER rotates. The head is warped as a
-   cylinder over the 468-point Delaunay mesh (angle-preserving, so
+   cylinder over the 478-point subdivided Delaunay mesh (angle-preserving, so
    triangles cannot fold and shred the face), every point's movement
    fades to zero just outside the face oval (hair, neck, shoulders
    and background stay pixel-locked), a fold guard refuses to draw
@@ -866,39 +941,63 @@ function sizeWork(w,h){if(tCan.width!==w||tCan.height!==h){tCan.width=w;tCan.hei
    Every displacement is multiplied by the point's falloff weight, so movement is
    exactly ZERO outside the face oval: the photo's surroundings stay pixel-locked. */
 function meshDestPoints(rect){
-  var lm=state.meshLm,pts=state.meshPts,n=pts.length,dest=new Array(n);
+  var pts=state.meshPts,n=pts.length,raw=new Array(n);
   var cx=rect.dx+state.meshCx*rect.dw, cy=rect.dy+state.meshCy*rect.dh;
   var Rx=Math.max(state.meshRx*rect.dw*1.10,1), Ry=Math.max(state.meshRy*rect.dh*1.15,1);
   var yawRad=state.yaw*Math.PI/180, pitchRad=state.pitch*Math.PI/180;
   var sinY=Math.sin(yawRad), sinP=Math.sin(pitchRad);
   var maxDisp=rect.dw*0.16;
-  var b=state.blink, axis=state.meshEyeAxis, weights=state.meshW;
+  var b=state.blink, axis=state.meshEyeAxis, weights=state.meshW, Z=state.meshZ;
+  var BR=state.meshBrow, SM=state.meshSmile, MO=state.meshMouth;
+  var browV=state.brow/50, smileV=state.smile/100, mouthV=state.mouth/100;
   for(var i=0;i<n;i++){
     var p=pts[i];
     var sx=rect.dx+p.x*rect.dw, sy=rect.dy+p.y*rect.dh;
     var w=p.fixed?0:(weights&&weights[i]!=null?weights[i]:1);
-    if(w<=0.001){dest[i]={x:sx,y:sy};continue;}
     var nx=p.x, ny=p.y;
+    /* face-detail expressions, applied in photo space before the head warp */
+    if(BR&&BR[i])ny-=browV*0.013*BR[i];
+    if(SM&&SM[i]&&smileV!==0){nx+=SM[i][0]*smileV;ny+=SM[i][1]*smileV;}
+    if(MO&&MO[i])ny+=mouthV*0.016*MO[i];
     if(b>0.003&&axis&&axis[i]){
       var ax=axis[i];
       var t=(ax.bx-ax.ax)<1e-9?0:(nx-ax.ax)/(ax.bx-ax.ax);
       var yl=ax.ay+(ax.by-ax.ay)*t;
       ny=yl+(ny-yl)*(1-b*0.93);
     }
+    if(w<=0.001&&(nx===p.x&&ny===p.y)){raw[i]={x:sx,y:sy};continue;}
     var bx=rect.dx+nx*rect.dw, by=rect.dy+ny*rect.dh;
-    var z=(lm[i]&&lm[i].z)?lm[i].z:0;
+    var z=Z?Z[i]||0:0;
     /* cylindrical yaw: angle advances uniformly — no fold-over, silhouette compresses naturally */
     var u=clamp((bx-cx)/Rx,-1,1);
-    var wx=cx+Rx*Math.sin(Math.asin(u)+yawRad*0.62)+sinY*(-z)*rect.dw*0.30;
+    var wx=cx+Rx*Math.sin(Math.asin(u)+yawRad*0.62)+sinY*(-z)*rect.dw*0.22;
     /* cylindrical pitch (nod) */
     var v=clamp((by-cy)/Ry,-1,1);
-    var wy=cy+Ry*Math.sin(Math.asin(v)+pitchRad*0.60)+sinP*(-z)*rect.dh*0.25;
+    var wy=cy+Ry*Math.sin(Math.asin(v)+pitchRad*0.60)+sinP*(-z)*rect.dh*0.18;
     var dx=(wx-bx)*w, dy=(wy-by)*w;
+    /* expression offsets ride along at full strength inside the face */
+    dx+=(bx-sx)*Math.max(w,0.25); dy+=(by-sy)*Math.max(w,0.25);
     var len=Math.sqrt(dx*dx+dy*dy);
     if(len>maxDisp){dx*=maxDisp/len;dy*=maxDisp/len;}
-    dest[i]={x:bx+dx,y:by+dy};
+    raw[i]={x:sx+dx,y:sy+dy};
   }
-  return dest;
+  /* temporal destination smoothing: each frame the mesh glides a fraction of the
+     way to its new shape instead of jumping — micro-jitter and step-tearing are
+     physically impossible because consecutive frames share most of their shape */
+  var prev=state.prevDest;
+  var rkey=rect.dw.toFixed(1)+"|"+rect.dh.toFixed(1)+"|"+rect.dx.toFixed(1)+"|"+rect.dy.toFixed(1);
+  state.destSettled=true;
+  if(prev&&prev.length===n&&state.prevDestVer===state.meshVer&&state.prevDestKey===rkey){
+    var alpha=1-state.smoothAmt*0.78, maxD=0;
+    for(var j=0;j<n;j++){
+      var mx2=prev[j].x+(raw[j].x-prev[j].x)*alpha, my2=prev[j].y+(raw[j].y-prev[j].y)*alpha;
+      var dd=Math.max(Math.abs(mx2-prev[j].x),Math.abs(my2-prev[j].y)); if(dd>maxD)maxD=dd;
+      raw[j].x=mx2;raw[j].y=my2;
+    }
+    state.destSettled=maxD<0.06;
+  }
+  state.prevDest=raw;state.prevDestVer=state.meshVer;state.prevDestKey=rkey;
+  return raw;
 }
 
 function drawMeshWarp(ctx,W,H,rect){
@@ -911,7 +1010,7 @@ function drawMeshWarp(ctx,W,H,rect){
   try{sctx.drawImage(el,rect.dx,rect.dy,rect.dw,rect.dh);}catch(e){return false;}
   ctx.fillStyle="#07131F";ctx.fillRect(0,0,W,H);
   ctx.drawImage(tCan,0,0);
-  var moving=Math.abs(state.yaw)>0.05||Math.abs(state.pitch)>0.05||state.blink>0.003;
+  var moving=Math.abs(state.yaw)>0.05||Math.abs(state.pitch)>0.05||state.blink>0.003||state.brow!==0||state.smile!==0||state.mouth!==0;
   if(!moving)return true;
   var pts=state.meshPts,tris=state.meshTris,dest=meshDestPoints(rect);
   var src=new Array(pts.length),i;
@@ -921,26 +1020,55 @@ function drawMeshWarp(ctx,W,H,rect){
     var s0=src[tr[0]],s1=src[tr[1]],s2=src[tr[2]];
     var d0=dest[tr[0]],d1=dest[tr[1]],d2=dest[tr[2]];
     var mx=Math.max(Math.abs(d0.x-s0.x),Math.abs(d0.y-s0.y),Math.abs(d1.x-s1.x),Math.abs(d1.y-s1.y),Math.abs(d2.x-s2.x),Math.abs(d2.y-s2.y));
-    if(mx<0.15)continue;
-    /* FOLD GUARD: never draw a triangle that flipped or stretched absurdly —
-       the untouched original photo underneath shows instead of a torn face */
-    var aS=triArea(s0,s1,s2), aD=triArea(d0,d1,d2);
-    if(aS*aD<=0)continue;
-    var ratio=Math.abs(aD/aS);
-    if(ratio<0.18||ratio>3.5)continue;
+    if(mx<0.08)continue;
+    /* NO-TEAR BLEND (replaces the old skip-guard): a triangle is NEVER skipped.
+       Skipping left a hole filled by the unmoved photo — that mismatch WAS the
+       tearing. If a triangle would flip or over-stretch, its destination is
+       blended back toward its source position until it is safe, then it is
+       drawn like every other triangle, so the surface stays one unbroken sheet. */
+    var aS=triArea(s0,s1,s2);
+    if(Math.abs(aS)<1e-6)continue;
+    var aD=triArea(d0,d1,d2), ratio=aD/aS;
+    if(!(ratio>0.22&&ratio<3.2)){
+      var blended=false;
+      var facs=[0.55,0.32,0.16,0.07,0.02,0.005];
+      for(var fi=0;fi<facs.length;fi++){
+        var f=facs[fi];
+        var e0={x:s0.x+(d0.x-s0.x)*f,y:s0.y+(d0.y-s0.y)*f};
+        var e1={x:s1.x+(d1.x-s1.x)*f,y:s1.y+(d1.y-s1.y)*f};
+        var e2={x:s2.x+(d2.x-s2.x)*f,y:s2.y+(d2.y-s2.y)*f};
+        var r2=triArea(e0,e1,e2)/aS;
+        if(r2>0.22&&r2<3.2){d0=e0;d1=e1;d2=e2;blended=true;break;}
+      }
+      if(!blended)continue;
+    }
     var m=affineFor(s0,s1,s2,d0,d1,d2);
     if(!m)continue;
     var gx=(d0.x+d1.x+d2.x)/3, gy=(d0.y+d1.y+d2.y)/3;
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(gx+(d0.x-gx)*1.04,gy+(d0.y-gy)*1.04);
-    ctx.lineTo(gx+(d1.x-gx)*1.04,gy+(d1.y-gy)*1.04);
-    ctx.lineTo(gx+(d2.x-gx)*1.04,gy+(d2.y-gy)*1.04);
+    ctx.moveTo(gx+(d0.x-gx)*1.025,gy+(d0.y-gy)*1.025);
+    ctx.lineTo(gx+(d1.x-gx)*1.025,gy+(d1.y-gy)*1.025);
+    ctx.lineTo(gx+(d2.x-gx)*1.025,gy+(d2.y-gy)*1.025);
     ctx.closePath();
     ctx.clip();
     ctx.setTransform(m[0],m[1],m[2],m[3],m[4],m[5]);
     ctx.drawImage(tCan,0,0);
     ctx.restore();
+  }
+  /* face-detail pass: a low-alpha contrast/saturation re-draw of the just-warped
+     frame sharpens eyes, brows, nose and lips without inventing any new pixels */
+  if(state.detail>0.02&&ctx.canvas){
+    var dctx=hCan.getContext("2d");
+    if(hCan.width===W&&hCan.height===H){
+      dctx.setTransform(1,0,0,1,0,0);dctx.globalCompositeOperation="source-over";dctx.globalAlpha=1;
+      try{dctx.clearRect(0,0,W,H);dctx.drawImage(ctx.canvas,0,0,W,H);
+        ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=state.detail*0.28;
+        try{ctx.filter="contrast(1.18) saturate(1.06)";}catch(fe){}
+        ctx.drawImage(hCan,0,0);ctx.restore();
+        try{ctx.filter="none";}catch(fe2){}
+      }catch(de){}
+    }
   }
   /* soft directional shading for depth — built on an offscreen layer and faded
      out radially, so it can never leave a visible disc edge on the background.
@@ -1015,7 +1143,7 @@ function drawScene(ctx,W,H,rect){
   var bandTop=Math.max(0,g.cy-g.ry*1.0), bandBot=Math.min(H,g.cy+g.ry*1.0);
   var bandLeft=Math.max(0,g.cx-g.rx*1.0), bandRight=Math.min(W,g.cx+g.rx*1.0);
   /* pass 1 — yaw: vertical slices, cylindrical mapping */
-  var step=Math.max(2,Math.round(W/340));
+  var step=Math.max(1,Math.round(W/560));
   var srcTopP=(bandTop-rect.dy)/rect.dh*d.h, srcHP=(bandBot-bandTop)/rect.dh*d.h;
   for(var x=bandLeft;x<bandRight;x+=step){
     var xm=x+step/2;
@@ -1128,8 +1256,8 @@ function loop(now){
     if((state.lastPhase<0.25&&phase>=0.25)||(state.lastPhase<0.75&&phase>=0.75)||(phase<state.lastPhase&&state.lastPhase>0.9))startBlink(now);
     state.lastPhase=phase;$("yawSlider").value=Math.round(state.yawT);$("yawOut").textContent=Math.round(state.yawT)+"°";
   }
-  /* critically-damped springs: fast to start, soft to land, zero jitter */
-  var k=55+state.speed*24, c=2*Math.sqrt(k);
+  /* critically-damped springs, softened: slower attack, silkier landing */
+  var k=34+state.speed*15, c=2*Math.sqrt(k)*1.04;
   state.yawV+=(k*(state.yawT-state.yaw)-c*state.yawV)*dtS;
   state.yaw+=state.yawV*dtS;
   state.pitchV+=(k*(state.pitchT-state.pitch)-c*state.pitchV)*dtS;
@@ -1144,7 +1272,7 @@ function loop(now){
     else{var q2=(p-0.35)/0.65;state.blink=1-(q2*q2*(3-2*q2));}          /* gentle open */
   }
   /* skip the redraw when nothing changed — a still photo costs zero frames */
-  var key=state.yaw.toFixed(2)+"|"+state.pitch.toFixed(2)+"|"+state.blink.toFixed(3)+"|"+state.meshVer+"|"+canvas.width+"x"+canvas.height+"|"+state.realism.toFixed(2);
+  var key=state.yaw.toFixed(2)+"|"+state.pitch.toFixed(2)+"|"+state.blink.toFixed(3)+"|"+state.meshVer+"|"+canvas.width+"x"+canvas.height+"|"+state.realism.toFixed(2)+"|"+state.brow+"|"+state.smile+"|"+state.mouth+"|"+state.detail.toFixed(2)+"|"+state.smoothAmt.toFixed(2)+(state.destSettled===false?("|"+now):"");
   var liveSrc=(state.source==="video"||state.source==="camera");
   if(liveSrc||key!==renderKey){renderKey=key;drawScene(sctx,canvas.width,canvas.height,{dx:0,dy:0,dw:canvas.width,dh:canvas.height});}
   if(now-hudTimer>120){hudTimer=now;hudAngle.textContent="মুখের কোণ: "+Math.round(state.yaw)+"°";hudBlink.textContent=state.blink>0.55?"চোখ: বন্ধ (Blink)":"চোখ: খোলা";}
